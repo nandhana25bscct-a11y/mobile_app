@@ -41,10 +41,26 @@ void main() {
 
     expect(find.text('Good morning, Alex'), findsOneWidget);
     expect(find.text('SkillFlow'), findsOneWidget);
-    expect(find.text('Learn'), findsOneWidget);
+    expect(find.text('Home'), findsOneWidget);
     expect(find.text('Explore'), findsOneWidget);
-    expect(find.text('Progress'), findsOneWidget);
+    expect(find.text('Saved'), findsOneWidget);
     expect(find.text('Profile'), findsOneWidget);
+  });
+
+  testWidgets('Saved tab shows an empty state and links to Explore', (tester) async {
+    await tester.pumpWidget(const SkillFlowApp());
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Saved'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('No saved skills yet'), findsOneWidget);
+    await tester.tap(find.text('Explore skills'));
+    await tester.pumpAndSettle();
+    expect(find.text('Find your next skill'), findsOneWidget);
   });
 
   testWidgets('Dashboard action opens the explore screen', (tester) async {

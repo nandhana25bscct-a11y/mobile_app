@@ -4,7 +4,7 @@ import 'screens/dashboard_screen.dart';
 import 'screens/explore_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/profile_screen.dart';
-import 'screens/progress_screen.dart';
+import 'screens/saved_screen.dart';
 import 'screens/splash_screen.dart';
 import 'screens/welcome_screen.dart';
 import 'theme/app_theme.dart';
@@ -49,9 +49,9 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
         selectedIndex: _selectedIndex,
         onDestinationSelected: (index) => setState(() => _selectedIndex = index),
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Learn'),
+          NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
           NavigationDestination(icon: Icon(Icons.explore_outlined), selectedIcon: Icon(Icons.explore), label: 'Explore'),
-          NavigationDestination(icon: Icon(Icons.insights_outlined), selectedIcon: Icon(Icons.insights), label: 'Progress'),
+          NavigationDestination(icon: Icon(Icons.bookmark_border_rounded), selectedIcon: Icon(Icons.bookmark_rounded), label: 'Saved'),
           NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'Profile'),
         ],
       ),
@@ -63,7 +63,7 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
     final destinations = <Widget>[
       DashboardScreen(onExplore: () => setState(() => _selectedIndex = 1)),
       const ExploreScreen(),
-      const ProgressScreen(),
+      SavedScreen(onExplore: () => setState(() => _selectedIndex = 1)),
       const ProfileScreen(),
     ];
 

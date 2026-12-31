@@ -267,6 +267,49 @@ void main() {
     expect(find.text('4.8'), findsOneWidget);
   });
 
+  testWidgets('Nearby and online training centre cards open details', (tester) async {
+    await tester.pumpWidget(const SkillFlowApp());
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Explore'));
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(
+      find.text('View all centres'),
+      300,
+      scrollable: find.descendant(
+        of: find.byKey(const ValueKey('explore_screen_list')),
+        matching: find.byType(Scrollable),
+      ).first,
+    );
+    await tester.tap(find.text('View all centres'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Nearby centres'), findsOneWidget);
+    expect(find.text('Online centres'), findsOneWidget);
+
+    for (final name in [
+      'Northstar Training Centre',
+      'BrightPath Learning Hub',
+      'SkillWorks Academy',
+      'SkillFlow Online Academy',
+      'OpenPath Virtual Campus',
+    ]) {
+      await tester.ensureVisible(find.text(name));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(name));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Centre details'), findsOneWidget);
+      expect(find.text(name), findsOneWidget);
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+    }
+  });
+
   testWidgets('Home search matches sample course names and can be cleared', (tester) async {
     await tester.pumpWidget(const SkillFlowApp());
     await tester.pump(const Duration(seconds: 2));

@@ -98,6 +98,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     IconButton(
+                      key: ValueKey('compare_course_${course.title}'),
                       tooltip: _selectedCourses.contains(course)
                           ? 'Remove ${course.title} from comparison'
                           : 'Add ${course.title} to comparison',

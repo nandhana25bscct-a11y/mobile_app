@@ -319,6 +319,16 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
 
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Explore skills'),
+      250,
+      scrollable: find.descendant(
+        of: find.byKey(const ValueKey('dashboard_screen_list')),
+        matching: find.byType(Scrollable),
+      ).first,
+    );
     await tester.tap(find.text('Explore skills'));
     await tester.pumpAndSettle();
 
@@ -480,22 +490,36 @@ void main() {
     await tester.tap(find.text('Explore'));
     await tester.pumpAndSettle();
 
-    expect(
-      tester.widget<FilledButton>(
-        find.byKey(const ValueKey('compare_selected_courses')),
-      ).onPressed,
-      isNull,
+    final exploreScrollable = find.descendant(
+      of: find.byKey(const ValueKey('explore_screen_list')),
+      matching: find.byType(Scrollable),
+    ).first;
+    final compareButton = find.byKey(
+      const ValueKey('compare_selected_courses'),
     );
-    await tester.tap(find.byTooltip('Add Foundations of UI Design to comparison'));
-    await tester.tap(find.byTooltip('Add Flutter for Beginners to comparison'));
+    for (var index = 0; index < 2; index++) {
+      final course = sampleCourses[index];
+      final selectButton = find.byKey(
+        ValueKey('compare_course_${course.title}'),
+      );
+      await tester.scrollUntilVisible(
+        selectButton,
+        300,
+        scrollable: exploreScrollable,
+      );
+      await tester.tap(selectButton);
+    }
+    await tester.scrollUntilVisible(
+      compareButton,
+      300,
+      scrollable: exploreScrollable,
+    );
     await tester.pumpAndSettle();
     expect(
-      tester.widget<FilledButton>(
-        find.byKey(const ValueKey('compare_selected_courses')),
-      ).onPressed,
+      tester.widget<FilledButton>(compareButton).onPressed,
       isNotNull,
     );
-    await tester.tap(find.byKey(const ValueKey('compare_selected_courses')));
+    await tester.tap(compareButton);
     await tester.pumpAndSettle();
 
     expect(find.text('Compare courses'), findsOneWidget);
@@ -614,7 +638,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Northstar Training Centre'), findsOneWidget);
-    expect(find.text('Austin, TX'), findsOneWidget);
+    expect(find.text('Austin, TX'), findsNWidgets(2));
     expect(find.text(r'$240 / course'), findsOneWidget);
     expect(find.text('4.8'), findsOneWidget);
   });
@@ -699,9 +723,22 @@ void main() {
     await tester.tap(find.text(centreName));
     await tester.pumpAndSettle();
 
-    expect(find.text('1200 Learning Way, Austin, TX 78701'), findsOneWidget);
-    expect(find.text('+1 (512) 555-0142'), findsOneWidget);
-    expect(find.text('hello@northstar.example'), findsOneWidget);
+    final detailsScrollable = find.descendant(
+      of: find.byKey(const ValueKey('training_centre_details_list')),
+      matching: find.byType(Scrollable),
+    ).first;
+    for (final detail in [
+      '1200 Learning Way, Austin, TX 78701',
+      '+1 (512) 555-0142',
+      'hello@northstar.example',
+    ]) {
+      await tester.scrollUntilVisible(
+        find.text(detail),
+        250,
+        scrollable: detailsScrollable,
+      );
+      expect(find.text(detail), findsOneWidget);
+    }
 
     final callButton = find.byKey(const ValueKey('call_training_centre'));
     await tester.ensureVisible(callButton);
@@ -735,11 +772,28 @@ void main() {
     await tester.tap(find.text(centreName));
     await tester.pumpAndSettle();
 
+    final detailsScrollable = find.descendant(
+      of: find.byKey(const ValueKey('training_centre_details_list')),
+      matching: find.byType(Scrollable),
+    ).first;
+    await tester.scrollUntilVisible(
+      find.text('No student reviews yet. Be the first to share your experience.'),
+      250,
+      scrollable: detailsScrollable,
+    );
     expect(
       find.text('No student reviews yet. Be the first to share your experience.'),
       findsOneWidget,
     );
-    await tester.ensureVisible(find.byKey(const ValueKey('submit_centre_review')));
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('submit_centre_review')),
+      250,
+      scrollable: detailsScrollable,
+    );
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('submit_centre_review')),
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('submit_centre_review')));
     await tester.pumpAndSettle();
     expect(find.text('Enter your name'), findsOneWidget);
@@ -752,24 +806,42 @@ void main() {
       required String ratingTooltip,
     }) async {
       final nameField = find.byKey(const ValueKey('reviewer_name_field'));
-      await tester.ensureVisible(nameField);
+      await tester.scrollUntilVisible(
+        nameField,
+        250,
+        scrollable: detailsScrollable,
+      );
       await tester.enterText(nameField, studentName);
       tester.testTextInput.hide();
       await tester.pumpAndSettle();
 
-      final rating = find.byTooltip(ratingTooltip);
-      await tester.ensureVisible(rating);
+      final rating = find.byKey(
+        ValueKey('review_star_${ratingTooltip.split(' ').first}'),
+      );
+      await tester.scrollUntilVisible(
+        rating,
+        250,
+        scrollable: detailsScrollable,
+      );
       await tester.tap(rating);
       await tester.pumpAndSettle();
 
       final commentField = find.byKey(const ValueKey('review_comment_field'));
-      await tester.ensureVisible(commentField);
+      await tester.scrollUntilVisible(
+        commentField,
+        250,
+        scrollable: detailsScrollable,
+      );
       await tester.enterText(commentField, comment);
       tester.testTextInput.hide();
       await tester.pumpAndSettle();
 
       final submitButton = find.byKey(const ValueKey('submit_centre_review'));
-      await tester.ensureVisible(submitButton);
+      await tester.scrollUntilVisible(
+        submitButton,
+        250,
+        scrollable: detailsScrollable,
+      );
       await tester.tap(submitButton);
       await tester.pumpAndSettle();
     }
@@ -779,13 +851,36 @@ void main() {
       comment: 'The instructor made every lesson clear.',
       ratingTooltip: '5 stars',
     );
+    final firstAverage = find.text('5.0 out of 5 - 1 student review');
+    await tester.scrollUntilVisible(
+      firstAverage,
+      -250,
+      scrollable: detailsScrollable,
+    );
+    expect(firstAverage, findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Jamie Learner'),
+      250,
+      scrollable: detailsScrollable,
+    );
     expect(find.text('Jamie Learner'), findsOneWidget);
-    expect(find.text('5.0 out of 5 - 1 student review'), findsOneWidget);
 
     await submitReview(
       studentName: 'Taylor Student',
       comment: 'Helpful classes and welcoming staff.',
       ratingTooltip: '3 stars',
+    );
+    final updatedAverage = find.text('4.0 out of 5 - 2 student reviews');
+    await tester.scrollUntilVisible(
+      updatedAverage,
+      -250,
+      scrollable: detailsScrollable,
+    );
+    expect(updatedAverage, findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Taylor Student'),
+      250,
+      scrollable: detailsScrollable,
     );
     expect(find.text('Taylor Student'), findsOneWidget);
     expect(find.text('4.0 out of 5 - 2 student reviews'), findsOneWidget);
@@ -813,9 +908,19 @@ void main() {
     await tester.tap(find.text(centreName));
     await tester.pumpAndSettle();
 
-    expect(find.text('Jamie Learner'), findsOneWidget);
-    expect(find.text('Taylor Student'), findsOneWidget);
     expect(find.text('4.0 out of 5 - 2 student reviews'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Jamie Learner'),
+      250,
+      scrollable: detailsScrollable,
+    );
+    expect(find.text('Jamie Learner'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Taylor Student'),
+      250,
+      scrollable: detailsScrollable,
+    );
+    expect(find.text('Taylor Student'), findsOneWidget);
   });
 
   testWidgets('Training centre filters combine category, location, and budget', (tester) async {

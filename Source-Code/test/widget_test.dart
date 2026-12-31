@@ -157,6 +157,30 @@ void main() {
     expect(find.text('Finance'), findsOneWidget);
   });
 
+  testWidgets('Explore shows training centre name, location, fee, and rating', (tester) async {
+    await tester.pumpWidget(const SkillFlowApp());
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Explore'));
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(
+      find.text('Northstar Training Centre'),
+      300,
+      scrollable: find.descendant(
+        of: find.byKey(const ValueKey('explore_screen_list')),
+        matching: find.byType(Scrollable),
+      ).first,
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Northstar Training Centre'), findsOneWidget);
+    expect(find.text('Austin, TX'), findsOneWidget);
+    expect(find.text(r'$240 / course'), findsOneWidget);
+    expect(find.text('4.8'), findsOneWidget);
+  });
+
   testWidgets('Home search matches sample course names and can be cleared', (tester) async {
     await tester.pumpWidget(const SkillFlowApp());
     await tester.pump(const Duration(seconds: 2));

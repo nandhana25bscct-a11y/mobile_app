@@ -15,9 +15,15 @@ class ExploreScreen extends StatelessWidget {
       ('Business', 'Leadership and planning', Icons.business_center_outlined),
       ('Finance', 'Money essentials', Icons.account_balance_wallet_outlined),
     ];
+    const trainingCentres = <(String, String, String, String)>[
+      ('Northstar Training Centre', 'Austin, TX', '\$240 / course', '4.8'),
+      ('BrightPath Learning Hub', 'Seattle, WA', '\$180 / course', '4.7'),
+      ('SkillWorks Academy', 'Denver, CO', '\$210 / course', '4.9'),
+    ];
 
     return SafeArea(
       child: ListView(
+        key: const ValueKey('explore_screen_list'),
         padding: const EdgeInsets.fromLTRB(20, 24, 20, 28),
         children: [
           Text('Find your next skill', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
@@ -32,7 +38,7 @@ class ExploreScreen extends StatelessWidget {
               crossAxisCount: 2,
               crossAxisSpacing: 12,
               mainAxisSpacing: 12,
-              childAspectRatio: 0.95,
+              mainAxisExtent: 168,
             ),
             itemBuilder: (context, index) {
               final (title, subtitle, icon) = skills[index];
@@ -63,6 +69,69 @@ class ExploreScreen extends StatelessWidget {
               );
             },
           ),
+          const SizedBox(height: 28),
+          Text('Training centres', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+          const SizedBox(height: 6),
+          Text(
+            'Compare sample centres by location, fee, and rating.',
+            style: theme.textTheme.bodyLarge?.copyWith(color: colors.onSurfaceVariant),
+          ),
+          const SizedBox(height: 12),
+          for (final (name, location, fee, rating) in trainingCentres)
+            Card(
+              margin: const EdgeInsets.only(bottom: 12),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            name,
+                            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                          decoration: BoxDecoration(
+                            color: colors.secondaryContainer,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(Icons.star_rounded, size: 18, color: Color(0xFFF5A623)),
+                              const SizedBox(width: 4),
+                              Text(rating, style: theme.textTheme.labelLarge),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        Icon(Icons.location_on_outlined, size: 18, color: colors.onSurfaceVariant),
+                        const SizedBox(width: 6),
+                        Text(location, style: theme.textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant)),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    const Divider(height: 1),
+                    const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        Text('Course fee', style: theme.textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant)),
+                        const Spacer(),
+                        Text(fee, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
         ],
       ),
     );

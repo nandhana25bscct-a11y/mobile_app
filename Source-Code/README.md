@@ -2,7 +2,8 @@
 
 SkillFlow is a Flutter learning app starter with welcome, sign-in, and
 registration flows, a Material 3 dashboard with searchable featured courses,
-skill discovery, progress, and profile screens. App code is organized under `lib/`:
+skill discovery, training centre listings, progress, and profile screens. App
+code is organized under `lib/`:
 
 ```text
 lib/

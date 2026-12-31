@@ -82,7 +82,15 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
       DashboardScreen(onExplore: () => setState(() => _selectedIndex = 1)),
       const ExploreScreen(),
       SavedScreen(onExplore: () => setState(() => _selectedIndex = 1)),
-      const ProfileScreen(),
+      ProfileScreen(
+        onLogout: () => setState(() {
+          _selectedIndex = 0;
+          _showWelcome = true;
+          _showLogin = false;
+          _showRegistration = false;
+          _showForgotPassword = false;
+        }),
+      ),
     ];
 
     return MaterialApp(

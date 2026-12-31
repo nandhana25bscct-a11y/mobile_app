@@ -69,6 +69,12 @@ class TrainingCentreDetailsScreen extends StatelessWidget {
                     label: 'Learning format',
                     value: centre.isOnline ? 'Online' : 'In person',
                   ),
+                  const Divider(height: 1, indent: 72),
+                  _CentreDetailRow(
+                    icon: Icons.category_outlined,
+                    label: 'Course categories',
+                    value: centre.categories.join(', '),
+                  ),
                   if (centre.distance case final distance?) ...[
                     const Divider(height: 1, indent: 72),
                     _CentreDetailRow(

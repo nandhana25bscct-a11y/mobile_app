@@ -64,6 +64,11 @@ class TrainingCentreCard extends StatelessWidget {
                     ),
                 ],
               ),
+              const SizedBox(height: 6),
+              Text(
+                'Courses: ${centre.categories.join(', ')}',
+                style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+              ),
               const SizedBox(height: 12),
               Row(
                 children: [

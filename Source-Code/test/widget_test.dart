@@ -310,6 +310,47 @@ void main() {
     }
   });
 
+  testWidgets('Training centre filters combine category, location, and budget', (tester) async {
+    await tester.pumpWidget(const SkillFlowApp());
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Explore'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('View all centres'),
+      300,
+      scrollable: find.descendant(
+        of: find.byKey(const ValueKey('explore_screen_list')),
+        matching: find.byType(Scrollable),
+      ).first,
+    );
+    await tester.tap(find.text('View all centres'));
+    await tester.pumpAndSettle();
+
+    Future<void> selectFilter(String key, String option) async {
+      await tester.tap(find.byKey(ValueKey(key)));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(option).last);
+      await tester.pumpAndSettle();
+    }
+
+    await selectFilter('centre_category_filter', 'Finance');
+    await selectFilter('centre_location_filter', 'Online');
+    await selectFilter('centre_budget_filter', r'Under $100');
+
+    expect(find.text('1 centre found'), findsOneWidget);
+    expect(find.text('OpenPath Virtual Campus'), findsOneWidget);
+    expect(find.text('SkillFlow Online Academy'), findsNothing);
+    expect(find.text('Nearby centres'), findsNothing);
+    expect(find.text('Online centres'), findsOneWidget);
+
+    await selectFilter('centre_budget_filter', r'Over $200');
+    expect(find.text('0 centres found'), findsOneWidget);
+    expect(find.text('No training centres match these filters.'), findsOneWidget);
+  });
+
   testWidgets('Home search matches sample course names and can be cleared', (tester) async {
     await tester.pumpWidget(const SkillFlowApp());
     await tester.pump(const Duration(seconds: 2));

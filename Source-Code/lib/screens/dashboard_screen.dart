@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../models/course.dart';
 import '../widgets/skillflow_logo.dart';
 
 class DashboardScreen extends StatefulWidget {
@@ -12,27 +13,6 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
-  static const _featuredCourses = [
-    _FeaturedCourse(
-      title: 'Foundations of UI Design',
-      category: 'Design',
-      lessonCount: 8,
-      icon: Icons.draw_outlined,
-    ),
-    _FeaturedCourse(
-      title: 'Flutter for Beginners',
-      category: 'Development',
-      lessonCount: 12,
-      icon: Icons.code_rounded,
-    ),
-    _FeaturedCourse(
-      title: 'Product Thinking',
-      category: 'Product',
-      lessonCount: 6,
-      icon: Icons.lightbulb_outline_rounded,
-    ),
-  ];
-
   final _searchController = TextEditingController();
   String _searchQuery = '';
 
@@ -47,7 +27,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final query = _searchQuery.trim().toLowerCase();
-    final courses = _featuredCourses.where((course) {
+    final courses = sampleCourses.take(3).where((course) {
       return query.isEmpty || course.title.toLowerCase().contains(query);
     });
 
@@ -159,18 +139,4 @@ class _DashboardScreenState extends State<DashboardScreen> {
       ),
     );
   }
-}
-
-class _FeaturedCourse {
-  const _FeaturedCourse({
-    required this.title,
-    required this.category,
-    required this.lessonCount,
-    required this.icon,
-  });
-
-  final String title;
-  final String category;
-  final int lessonCount;
-  final IconData icon;
 }

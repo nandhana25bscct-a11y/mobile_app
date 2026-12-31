@@ -200,6 +200,49 @@ void main() {
     expect(find.text('Confident Communication'), findsOneWidget);
   });
 
+  testWidgets('Course details show requirements and Enroll now updates status', (tester) async {
+    await tester.pumpWidget(const SkillFlowApp());
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Explore'));
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(
+      find.text('Flutter for Beginners'),
+      300,
+      scrollable: find.descendant(
+        of: find.byKey(const ValueKey('explore_screen_list')),
+        matching: find.byType(Scrollable),
+      ).first,
+    );
+    await tester.tap(find.text('Flutter for Beginners'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Course details'), findsOneWidget);
+    expect(find.text(r'$180 / course'), findsOneWidget);
+    expect(find.text('6 weeks'), findsOneWidget);
+    expect(find.text('Basic computer skills; no coding experience needed.'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Enroll now'),
+      250,
+      scrollable: find.descendant(
+        of: find.byKey(const ValueKey('course_details_list')),
+        matching: find.byType(Scrollable),
+      ).first,
+    );
+    await tester.tap(find.text('Enroll now'));
+    await tester.pumpAndSettle();
+    expect(find.text('Enrolled'), findsOneWidget);
+    expect(find.text('Enrollment is saved for this session only.'), findsOneWidget);
+    expect(
+      tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Enrolled')).onPressed,
+      isNull,
+    );
+  });
+
   testWidgets('Explore shows training centre name, location, fee, and rating', (tester) async {
     await tester.pumpWidget(const SkillFlowApp());
     await tester.pump(const Duration(seconds: 2));

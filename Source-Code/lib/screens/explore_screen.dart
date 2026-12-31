@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../models/course.dart';
+import 'course_details_screen.dart';
+
 class ExploreScreen extends StatelessWidget {
   const ExploreScreen({super.key});
 
@@ -14,14 +17,6 @@ class ExploreScreen extends StatelessWidget {
       ('Wellbeing', 'Healthy habits', Icons.spa_outlined),
       ('Business', 'Leadership and planning', Icons.business_center_outlined),
       ('Finance', 'Money essentials', Icons.account_balance_wallet_outlined),
-    ];
-    const courses = <(String, String, int, String, IconData)>[
-      ('Foundations of UI Design', 'Design', 8, 'Beginner', Icons.draw_outlined),
-      ('Flutter for Beginners', 'Technology', 12, 'Beginner', Icons.code_rounded),
-      ('Confident Communication', 'Communication', 6, 'All levels', Icons.forum_outlined),
-      ('Mindful Wellbeing', 'Wellbeing', 5, 'Beginner', Icons.spa_outlined),
-      ('Business Essentials', 'Business', 10, 'Intermediate', Icons.business_center_outlined),
-      ('Personal Finance Basics', 'Finance', 7, 'Beginner', Icons.account_balance_wallet_outlined),
     ];
     const trainingCentres = <(String, String, String, String)>[
       ('Northstar Training Centre', 'Austin, TX', '\$240 / course', '4.8'),
@@ -43,7 +38,7 @@ class ExploreScreen extends StatelessWidget {
             style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 8),
-          for (final (title, category, lessonCount, level, icon) in courses)
+          for (final course in sampleCourses)
             Card(
               margin: const EdgeInsets.only(bottom: 10),
               child: ListTile(
@@ -51,13 +46,21 @@ class ExploreScreen extends StatelessWidget {
                 leading: CircleAvatar(
                   backgroundColor: colors.primaryContainer,
                   foregroundColor: colors.onPrimaryContainer,
-                  child: Icon(icon),
+                  child: Icon(course.icon),
                 ),
                 title: Text(
-                  title,
+                  course.title,
                   style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
                 ),
-                subtitle: Text('$category - $lessonCount lessons - $level'),
+                subtitle: Text('${course.category} - ${course.lessonCount} lessons - ${course.level}'),
+                trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => CourseDetailsScreen(course: course),
+                    ),
+                  );
+                },
               ),
             ),
           const SizedBox(height: 20),

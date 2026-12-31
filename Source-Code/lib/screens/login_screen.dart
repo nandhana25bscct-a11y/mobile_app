@@ -95,7 +95,7 @@ class _LoginScreenState extends State<LoginScreen> {
               FilledButton(
                 onPressed: _submit,
                 style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
-                child: const Text('Continue'),
+                child: const Text('Login'),
               ),
               const SizedBox(height: 8),
               TextButton(

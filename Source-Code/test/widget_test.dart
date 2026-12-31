@@ -24,7 +24,7 @@ void main() {
 
     await tester.tap(find.text('Login'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Continue'));
+    await tester.tap(find.text('Login'));
     await tester.pumpAndSettle();
 
     expect(find.text('Enter your email'), findsOneWidget);

@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
 
 import '../models/training_centre.dart';
+import '../services/training_centre_reviews_store.dart';
 import '../widgets/training_centre_card.dart';
 import 'training_centre_details_screen.dart';
 
 class TrainingCentresScreen extends StatefulWidget {
-  const TrainingCentresScreen({super.key});
+  const TrainingCentresScreen({
+    super.key,
+    required this.centreReviews,
+  });
+
+  final TrainingCentreReviewsStore centreReviews;
 
   @override
   State<TrainingCentresScreen> createState() => _TrainingCentresScreenState();
@@ -79,7 +85,10 @@ class _TrainingCentresScreenState extends State<TrainingCentresScreen> {
   void _openCentre(BuildContext context, TrainingCentre centre) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => TrainingCentreDetailsScreen(centre: centre),
+        builder: (_) => TrainingCentreDetailsScreen(
+          centre: centre,
+          reviews: widget.centreReviews,
+        ),
       ),
     );
   }
@@ -167,6 +176,7 @@ class _TrainingCentresScreenState extends State<TrainingCentresScreen> {
                   for (final centre in nearbyCentres)
                     TrainingCentreCard(
                       centre: centre,
+                      reviews: widget.centreReviews,
                       onTap: () => _openCentre(context, centre),
                     ),
                 ],
@@ -180,6 +190,7 @@ class _TrainingCentresScreenState extends State<TrainingCentresScreen> {
                   for (final centre in onlineCentres)
                     TrainingCentreCard(
                       centre: centre,
+                      reviews: widget.centreReviews,
                       onTap: () => _openCentre(context, centre),
                     ),
                 ],

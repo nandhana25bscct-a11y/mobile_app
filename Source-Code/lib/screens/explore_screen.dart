@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/course.dart';
 import '../models/training_centre.dart';
 import '../services/favorite_courses_store.dart';
+import '../services/training_centre_reviews_store.dart';
 import '../widgets/favorite_course_button.dart';
 import '../widgets/training_centre_card.dart';
 import 'course_comparison_screen.dart';
@@ -11,9 +12,14 @@ import 'training_centre_details_screen.dart';
 import 'training_centres_screen.dart';
 
 class ExploreScreen extends StatefulWidget {
-  const ExploreScreen({super.key, required this.favorites});
+  const ExploreScreen({
+    super.key,
+    required this.favorites,
+    required this.centreReviews,
+  });
 
   final FavoriteCoursesStore favorites;
+  final TrainingCentreReviewsStore centreReviews;
 
   @override
   State<ExploreScreen> createState() => _ExploreScreenState();
@@ -190,7 +196,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 onPressed: () {
                   Navigator.of(context).push(
                     MaterialPageRoute<void>(
-                      builder: (_) => const TrainingCentresScreen(),
+                      builder: (_) => TrainingCentresScreen(
+                        centreReviews: widget.centreReviews,
+                      ),
                     ),
                   );
                 },
@@ -207,10 +215,14 @@ class _ExploreScreenState extends State<ExploreScreen> {
           for (final centre in sampleTrainingCentres.take(2))
             TrainingCentreCard(
               centre: centre,
+              reviews: widget.centreReviews,
               onTap: () {
                 Navigator.of(context).push(
                   MaterialPageRoute<void>(
-                    builder: (_) => TrainingCentreDetailsScreen(centre: centre),
+                    builder: (_) => TrainingCentreDetailsScreen(
+                      centre: centre,
+                      reviews: widget.centreReviews,
+                    ),
                   ),
                 );
               },

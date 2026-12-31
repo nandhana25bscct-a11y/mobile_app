@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 
 import '../models/training_centre.dart';
+import '../services/training_centre_reviews_store.dart';
 
 class TrainingCentreCard extends StatelessWidget {
   const TrainingCentreCard({
     super.key,
     required this.centre,
+    required this.reviews,
     required this.onTap,
   });
 
   final TrainingCentre centre;
+  final TrainingCentreReviewsStore reviews;
   final VoidCallback onTap;
 
   @override
@@ -35,11 +38,22 @@ class TrainingCentreCard extends StatelessWidget {
                       style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
                     ),
                   ),
-                  Icon(Icons.star_rounded, size: 18, color: Colors.amber.shade700),
-                  const SizedBox(width: 4),
-                  Text(centre.rating.toStringAsFixed(1), style: theme.textTheme.labelLarge),
-                  const SizedBox(width: 4),
-                  Icon(Icons.chevron_right_rounded, color: colors.onSurfaceVariant),
+                  AnimatedBuilder(
+                    animation: reviews,
+                    builder: (context, _) => Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.star_rounded, size: 18, color: Colors.amber.shade700),
+                        const SizedBox(width: 4),
+                        Text(
+                          reviews.averageRating(centre).toStringAsFixed(1),
+                          style: theme.textTheme.labelLarge,
+                        ),
+                        const SizedBox(width: 4),
+                        Icon(Icons.chevron_right_rounded, color: colors.onSurfaceVariant),
+                      ],
+                    ),
+                  ),
                 ],
               ),
               const SizedBox(height: 10),

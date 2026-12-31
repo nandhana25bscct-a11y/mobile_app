@@ -398,6 +398,113 @@ void main() {
     }
   });
 
+  testWidgets('Training centre reviews submit, update ratings, and persist locally', (tester) async {
+    const centreName = 'Northstar Training Centre';
+
+    await tester.pumpWidget(const SkillFlowApp());
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Explore'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('View all centres'),
+      300,
+      scrollable: find.descendant(
+        of: find.byKey(const ValueKey('explore_screen_list')),
+        matching: find.byType(Scrollable),
+      ).first,
+    );
+    await tester.tap(find.text('View all centres'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text(centreName));
+    await tester.tap(find.text(centreName));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('No student reviews yet. Be the first to share your experience.'),
+      findsOneWidget,
+    );
+    await tester.ensureVisible(find.byKey(const ValueKey('submit_centre_review')));
+    await tester.tap(find.byKey(const ValueKey('submit_centre_review')));
+    await tester.pumpAndSettle();
+    expect(find.text('Enter your name'), findsOneWidget);
+    expect(find.text('Enter your review'), findsOneWidget);
+    expect(find.text('Select a star rating'), findsOneWidget);
+
+    Future<void> submitReview({
+      required String studentName,
+      required String comment,
+      required String ratingTooltip,
+    }) async {
+      final nameField = find.byKey(const ValueKey('reviewer_name_field'));
+      await tester.ensureVisible(nameField);
+      await tester.enterText(nameField, studentName);
+      tester.testTextInput.hide();
+      await tester.pumpAndSettle();
+
+      final rating = find.byTooltip(ratingTooltip);
+      await tester.ensureVisible(rating);
+      await tester.tap(rating);
+      await tester.pumpAndSettle();
+
+      final commentField = find.byKey(const ValueKey('review_comment_field'));
+      await tester.ensureVisible(commentField);
+      await tester.enterText(commentField, comment);
+      tester.testTextInput.hide();
+      await tester.pumpAndSettle();
+
+      final submitButton = find.byKey(const ValueKey('submit_centre_review'));
+      await tester.ensureVisible(submitButton);
+      await tester.tap(submitButton);
+      await tester.pumpAndSettle();
+    }
+
+    await submitReview(
+      studentName: 'Jamie Learner',
+      comment: 'The instructor made every lesson clear.',
+      ratingTooltip: '5 stars',
+    );
+    expect(find.text('Jamie Learner'), findsOneWidget);
+    expect(find.text('5.0 out of 5 - 1 student review'), findsOneWidget);
+
+    await submitReview(
+      studentName: 'Taylor Student',
+      comment: 'Helpful classes and welcoming staff.',
+      ratingTooltip: '3 stars',
+    );
+    expect(find.text('Taylor Student'), findsOneWidget);
+    expect(find.text('4.0 out of 5 - 2 student reviews'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(const SkillFlowApp());
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Explore'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('View all centres'),
+      300,
+      scrollable: find.descendant(
+        of: find.byKey(const ValueKey('explore_screen_list')),
+        matching: find.byType(Scrollable),
+      ).first,
+    );
+    await tester.tap(find.text('View all centres'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text(centreName));
+    await tester.tap(find.text(centreName));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Jamie Learner'), findsOneWidget);
+    expect(find.text('Taylor Student'), findsOneWidget);
+    expect(find.text('4.0 out of 5 - 2 student reviews'), findsOneWidget);
+  });
+
   testWidgets('Training centre filters combine category, location, and budget', (tester) async {
     await tester.pumpWidget(const SkillFlowApp());
     await tester.pump(const Duration(seconds: 2));

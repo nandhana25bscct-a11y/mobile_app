@@ -12,6 +12,7 @@ import 'screens/saved_screen.dart';
 import 'screens/splash_screen.dart';
 import 'screens/welcome_screen.dart';
 import 'services/favorite_courses_store.dart';
+import 'services/training_centre_reviews_store.dart';
 import 'theme/app_theme.dart';
 
 class SkillFlowApp extends StatefulWidget {
@@ -23,6 +24,7 @@ class SkillFlowApp extends StatefulWidget {
 
 class _SkillFlowAppState extends State<SkillFlowApp> {
   late final FavoriteCoursesStore _favorites;
+  late final TrainingCentreReviewsStore _centreReviews;
   int _selectedIndex = 0;
   bool _showSplash = true;
   bool _showWelcome = true;
@@ -34,7 +36,9 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
   void initState() {
     super.initState();
     _favorites = FavoriteCoursesStore();
+    _centreReviews = TrainingCentreReviewsStore();
     unawaited(_favorites.load());
+    unawaited(_centreReviews.load());
     Future<void>.delayed(const Duration(milliseconds: 1800), () {
       if (!mounted) return;
       setState(() => _showSplash = false);
@@ -44,6 +48,7 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
   @override
   void dispose() {
     _favorites.dispose();
+    _centreReviews.dispose();
     super.dispose();
   }
 
@@ -95,7 +100,10 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
         onExplore: () => setState(() => _selectedIndex = 1),
         favorites: _favorites,
       ),
-      ExploreScreen(favorites: _favorites),
+      ExploreScreen(
+        favorites: _favorites,
+        centreReviews: _centreReviews,
+      ),
       SavedScreen(
         onExplore: () => setState(() => _selectedIndex = 1),
         favorites: _favorites,

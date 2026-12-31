@@ -3,8 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:skillflow/app.dart';
+import 'package:skillflow/models/course.dart';
 import 'package:skillflow/models/training_centre.dart';
 import 'package:skillflow/utils/training_centre_maps_uri.dart';
+import 'package:skillflow/widgets/skillflow_logo.dart';
 
 void main() {
   setUp(() {
@@ -32,6 +34,14 @@ void main() {
 
     expect(find.text('SkillFlow'), findsOneWidget);
     expect(find.text('Learn. Grow. Flow.'), findsOneWidget);
+    expect(find.byType(SkillFlowLogo), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(SkillFlowLogo),
+        matching: find.byType(CustomPaint),
+      ),
+      findsOneWidget,
+    );
 
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
@@ -236,6 +246,14 @@ void main() {
     await tester.tap(find.text('Saved'));
     await tester.pumpAndSettle();
     expect(find.text(courseTitle), findsOneWidget);
+    await tester.tap(
+      find.byKey(const ValueKey('saved_course_card_Foundations of UI Design')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Course details'), findsOneWidget);
+    expect(find.text(courseTitle), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip(removeTooltip));
     await tester.pumpAndSettle();
     expect(find.text('No saved skills yet'), findsOneWidget);
@@ -369,6 +387,90 @@ void main() {
     expect(find.text('Confident Communication'), findsOneWidget);
   });
 
+  testWidgets('Every Explore course card opens complete matching details', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const SkillFlowApp());
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Explore'));
+    await tester.pumpAndSettle();
+
+    final exploreScrollable = find.descendant(
+      of: find.byKey(const ValueKey('explore_screen_list')),
+      matching: find.byType(Scrollable),
+    ).first;
+    for (final course in sampleCourses) {
+      final courseCard = find.byKey(
+        ValueKey('explore_course_card_${course.title}'),
+      );
+      await tester.scrollUntilVisible(
+        courseCard,
+        300,
+        scrollable: exploreScrollable,
+      );
+      await tester.tap(courseCard);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Course details'), findsOneWidget);
+      expect(find.text(course.title), findsOneWidget);
+      expect(find.text(course.category), findsOneWidget);
+      expect(find.text(course.level), findsOneWidget);
+      expect(find.text(course.description), findsOneWidget);
+
+      for (final detail in [
+        course.fee,
+        course.duration,
+        course.eligibility,
+        '${course.lessonCount} lessons',
+        '${course.rating.toStringAsFixed(1)} / 5',
+      ]) {
+        final detailFinder = find.text(detail);
+        await tester.ensureVisible(detailFinder);
+        expect(detailFinder, findsOneWidget);
+      }
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+    }
+  });
+
+  testWidgets('Featured dashboard course cards open their matching details', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const SkillFlowApp());
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+
+    final dashboardScrollable = find.descendant(
+      of: find.byKey(const ValueKey('dashboard_screen_list')),
+      matching: find.byType(Scrollable),
+    ).first;
+    for (final course in sampleCourses.take(3)) {
+      final courseCard = find.byKey(
+        ValueKey('featured_course_card_${course.title}'),
+      );
+      await tester.scrollUntilVisible(
+        courseCard,
+        250,
+        scrollable: dashboardScrollable,
+      );
+      await tester.tap(courseCard);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Course details'), findsOneWidget);
+      expect(find.text(course.title), findsOneWidget);
+      expect(find.text(course.description), findsOneWidget);
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+    }
+  });
+
   testWidgets('Selected courses can be compared by fee, duration, and rating', (tester) async {
     await tester.pumpWidget(const SkillFlowApp());
     await tester.pump(const Duration(seconds: 2));
@@ -432,6 +534,7 @@ void main() {
     expect(find.text(r'$180 / course'), findsOneWidget);
     expect(find.text('6 weeks'), findsOneWidget);
     expect(find.text('Basic computer skills; no coding experience needed.'), findsOneWidget);
+    expect(find.text('4.9 / 5'), findsOneWidget);
 
     await tester.scrollUntilVisible(
       find.text('Enroll now'),
@@ -443,8 +546,49 @@ void main() {
     );
     await tester.tap(find.text('Enroll now'));
     await tester.pumpAndSettle();
+
+    expect(find.text('Course enrollment'), findsOneWidget);
+    expect(find.text('Enroll in Flutter for Beginners'), findsOneWidget);
+    await tester.ensureVisible(find.text('Submit enrollment'));
+    await tester.tap(find.text('Submit enrollment'));
+    await tester.pumpAndSettle();
+    expect(find.text('Enter your name'), findsOneWidget);
+    expect(find.text('Enter your email'), findsOneWidget);
+    expect(find.text('Enter your phone number'), findsOneWidget);
+
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('enrollment_name_field')),
+    );
+    await tester.enterText(
+      find.byKey(const ValueKey('enrollment_name_field')),
+      'Morgan Learner',
+    );
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('enrollment_email_field')),
+    );
+    await tester.enterText(
+      find.byKey(const ValueKey('enrollment_email_field')),
+      'morgan@example.test',
+    );
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('enrollment_phone_field')),
+    );
+    await tester.enterText(
+      find.byKey(const ValueKey('enrollment_phone_field')),
+      '+1 555 010 2200',
+    );
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('submit_course_enrollment')),
+    );
+    await tester.tap(find.byKey(const ValueKey('submit_course_enrollment')));
+    await tester.pumpAndSettle();
+
     expect(find.text('Enrolled'), findsOneWidget);
-    expect(find.text('Enrollment is saved for this session only.'), findsOneWidget);
+    final enrollmentConfirmation = find.text(
+      'Enrollment is saved for this session only. No payment was taken.',
+    );
+    await tester.ensureVisible(enrollmentConfirmation);
+    expect(enrollmentConfirmation, findsOneWidget);
     expect(
       tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Enrolled')).onPressed,
       isNull,
@@ -499,6 +643,18 @@ void main() {
     expect(find.text('Online centres'), findsOneWidget);
     expect(find.text('View location'), findsNWidgets(3));
     expect(find.text('Online only'), findsNWidgets(2));
+    for (final centre in sampleTrainingCentres.where((centre) => !centre.isOnline)) {
+      final locationButton = tester.widget<TextButton>(
+        find.byKey(ValueKey('view_location_${centre.name}')),
+      );
+      expect(locationButton.onPressed, isNotNull);
+      expect(trainingCentreMapsUri(centre).queryParameters['query'], centre.address);
+    }
+    for (final onlineButton in tester.widgetList<OutlinedButton>(
+      find.widgetWithText(OutlinedButton, 'Online only'),
+    )) {
+      expect(onlineButton.onPressed, isNull);
+    }
 
     for (final name in [
       'Northstar Training Centre',

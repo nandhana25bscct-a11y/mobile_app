@@ -82,6 +82,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
             Card(
               margin: const EdgeInsets.only(bottom: 10),
               child: ListTile(
+                key: ValueKey('explore_course_card_${course.title}'),
                 contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                 leading: CircleAvatar(
                   backgroundColor: colors.primaryContainer,

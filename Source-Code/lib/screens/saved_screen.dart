@@ -110,6 +110,7 @@ class SavedScreen extends StatelessWidget {
             Card(
               margin: const EdgeInsets.only(bottom: 10),
               child: ListTile(
+                key: ValueKey('saved_course_card_${course.title}'),
                 leading: CircleAvatar(
                   backgroundColor: colors.primaryContainer,
                   foregroundColor: colors.onPrimaryContainer,

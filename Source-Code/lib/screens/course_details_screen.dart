@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/course.dart';
 import '../services/favorite_courses_store.dart';
 import '../widgets/favorite_course_button.dart';
+import 'course_enrollment_screen.dart';
 
 class CourseDetailsScreen extends StatefulWidget {
   const CourseDetailsScreen({
@@ -21,10 +22,21 @@ class CourseDetailsScreen extends StatefulWidget {
 class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
   bool _isEnrolled = false;
 
-  void _enroll() {
+  Future<void> _enroll() async {
+    final enrolled = await Navigator.of(context).push<bool>(
+      MaterialPageRoute<bool>(
+        builder: (_) => CourseEnrollmentScreen(course: widget.course),
+      ),
+    );
+    if (!mounted || enrolled != true) return;
+
     setState(() => _isEnrolled = true);
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Enrollment saved for this session: ${widget.course.title}.')),
+      SnackBar(
+        content: Text(
+          'Enrollment saved for this session: ${widget.course.title}.',
+        ),
+      ),
     );
   }
 
@@ -103,6 +115,12 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
                     label: 'Lessons',
                     value: '${course.lessonCount} lessons',
                   ),
+                  const Divider(height: 1, indent: 72),
+                  _CourseDetailRow(
+                    icon: Icons.star_outline_rounded,
+                    label: 'Rating',
+                    value: '${course.rating.toStringAsFixed(1)} / 5',
+                  ),
                 ],
               ),
             ),
@@ -119,7 +137,7 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
             if (_isEnrolled) ...[
               const SizedBox(height: 12),
               Text(
-                'Enrollment is saved for this session only.',
+                'Enrollment is saved for this session only. No payment was taken.',
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
               ),

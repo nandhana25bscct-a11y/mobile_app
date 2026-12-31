@@ -4,6 +4,7 @@ import '../models/course.dart';
 import '../services/favorite_courses_store.dart';
 import '../widgets/favorite_course_button.dart';
 import '../widgets/skillflow_logo.dart';
+import 'course_details_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({
@@ -42,6 +43,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
     return SafeArea(
       child: ListView(
+        key: const ValueKey('dashboard_screen_list'),
         padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
         children: [
           Row(
@@ -131,6 +133,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               Card(
                 margin: const EdgeInsets.only(bottom: 12),
                 child: ListTile(
+                  key: ValueKey('featured_course_card_${course.title}'),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   leading: Container(
                     width: 48,
@@ -150,6 +153,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     course: course,
                     favorites: widget.favorites,
                   ),
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => CourseDetailsScreen(
+                          course: course,
+                          favorites: widget.favorites,
+                        ),
+                      ),
+                    );
+                  },
                 ),
               ),
         ],

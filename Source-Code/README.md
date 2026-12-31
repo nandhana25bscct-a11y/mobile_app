@@ -1,20 +1,27 @@
-# Source-Code/
+# SkillFlow
 
-The Flutter application lives here. All `flutter` commands run from this folder.
+SkillFlow is a Flutter learning app starter with a Material 3 dashboard, skill
+discovery, progress, and profile screens. App code is organized under `lib/`:
+
+```text
+lib/
+├── app.dart
+├── main.dart
+├── screens/
+│   ├── dashboard_screen.dart
+│   ├── explore_screen.dart
+│   ├── progress_screen.dart
+│   └── profile_screen.dart
+└── theme/
+    └── app_theme.dart
+```
+
+## Run the app
 
 ```powershell
-cd Source-Code
 flutter pub get
-flutter run -d chrome --web-port=8080
-flutter run            # Android device / emulator
-flutter build apk --release
+flutter run
 ```
 
-## Starting a new project here
-
-If this folder is empty, scaffold the app in place:
-
-```powershell
-flutter create . --project-name <your_app> --org com.example --platforms=android,web
-```
+Run the widget tests and static analysis with `flutter test` and `flutter analyze`.
 

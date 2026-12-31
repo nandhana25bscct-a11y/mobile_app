@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../models/demo_profile.dart';
+
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
+  const ProfileScreen({super.key, required this.profile});
+
+  final DemoProfile profile;
 
   Future<void> _confirmLogout(BuildContext context) async {
     final shouldLogout = await showDialog<bool>(
@@ -50,21 +54,24 @@ class ProfileScreen extends StatelessWidget {
                     radius: 28,
                     backgroundColor: colors.primaryContainer,
                     foregroundColor: colors.onPrimaryContainer,
-                    child: const Text('A', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+                    child: Text(
+                      profile.name.isEmpty ? '?' : profile.name[0].toUpperCase(),
+                      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+                    ),
                   ),
-                  title: Text('Alex Morgan', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
-                  subtitle: const Text('Learner profile'),
+                  title: Text(profile.name, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+                  subtitle: const Text('Local demo session - Password not saved'),
                 ),
                 const Divider(height: 1, indent: 18, endIndent: 18),
-                const ListTile(
+                ListTile(
                   leading: Icon(Icons.email_outlined),
                   title: Text('Email'),
-                  subtitle: Text('alex.morgan@example.com'),
+                  subtitle: Text(profile.email),
                 ),
-                const ListTile(
+                ListTile(
                   leading: Icon(Icons.phone_outlined),
                   title: Text('Phone'),
-                  subtitle: Text('+1 (555) 010-2048'),
+                  subtitle: Text(profile.phone),
                 ),
               ],
             ),

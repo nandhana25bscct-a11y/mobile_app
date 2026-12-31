@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -54,6 +55,32 @@ void main() {
     expect(find.text('Enter your password'), findsOneWidget);
   });
 
+  testWidgets('Valid login starts a clearly labeled local demo session', (tester) async {
+    await tester.pumpWidget(const SkillFlowApp());
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Login'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const ValueKey('login_email_field')),
+      'demo.user@skillflow.test',
+    );
+    await tester.enterText(
+      find.byType(TextFormField).last,
+      'not-stored-password',
+    );
+    await tester.tap(find.text('Login'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Welcome back, Demo'), findsOneWidget);
+    await tester.tap(find.text('Profile').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Demo User'), findsOneWidget);
+    expect(find.text('demo.user@skillflow.test'), findsOneWidget);
+    expect(find.text('Local demo session - Password not saved'), findsOneWidget);
+  });
+
   testWidgets('Forgot password opens an email reset form', (tester) async {
     await tester.pumpWidget(const SkillFlowApp());
     await tester.pump(const Duration(seconds: 2));
@@ -90,6 +117,71 @@ void main() {
     expect(find.text('Enter your email'), findsOneWidget);
     expect(find.text('Enter your phone number'), findsOneWidget);
     expect(find.text('Enter a password'), findsOneWidget);
+  });
+
+  testWidgets('Valid registration opens a session with the submitted profile', (tester) async {
+    await tester.pumpWidget(const SkillFlowApp());
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Login'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Create an account'));
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.byKey(const ValueKey('register_name_field')));
+    await tester.enterText(
+      find.byKey(const ValueKey('register_name_field')),
+      'Priya Nair',
+    );
+    await tester.ensureVisible(find.byKey(const ValueKey('register_email_field')));
+    await tester.enterText(
+      find.byKey(const ValueKey('register_email_field')),
+      'priya@example.test',
+    );
+    await tester.ensureVisible(find.byKey(const ValueKey('register_phone_field')));
+    await tester.enterText(
+      find.byKey(const ValueKey('register_phone_field')),
+      '+1 555 010 2200',
+    );
+    await tester.ensureVisible(find.byType(TextFormField).last);
+    await tester.enterText(find.byType(TextFormField).last, 'demo-password');
+    await tester.ensureVisible(find.text('Create Account'));
+    await tester.tap(find.text('Create Account'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Welcome back, Priya'), findsOneWidget);
+    await tester.tap(find.text('Profile').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Priya Nair'), findsOneWidget);
+    expect(find.text('priya@example.test'), findsOneWidget);
+    expect(find.text('+1 555 010 2200'), findsOneWidget);
+  });
+
+  testWidgets('Password reset clearly says that no email is sent in demo mode', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const SkillFlowApp());
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Login'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Forgot password?'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const ValueKey('forgot_password_email_field')),
+      'demo@example.test',
+    );
+    await tester.tap(find.text('Reset'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text(
+        'Password recovery is unavailable in the local demo. No email was sent.',
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('Get Started opens the dashboard and navigation', (tester) async {

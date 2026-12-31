@@ -10,10 +10,12 @@ class DashboardScreen extends StatefulWidget {
     super.key,
     required this.onExplore,
     required this.favorites,
+    required this.displayName,
   });
 
   final VoidCallback onExplore;
   final FavoriteCoursesStore favorites;
+  final String displayName;
 
   @override
   State<DashboardScreen> createState() => _DashboardScreenState();
@@ -54,13 +56,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
               CircleAvatar(
                 backgroundColor: colors.primaryContainer,
                 foregroundColor: colors.onPrimaryContainer,
-                child: const Text('A'),
+                child: Text(
+                  widget.displayName.isEmpty
+                      ? 'A'
+                      : widget.displayName[0].toUpperCase(),
+                ),
               ),
             ],
           ),
           const SizedBox(height: 28),
           Text(
-            'Welcome back, Alex',
+            'Welcome back, ${widget.displayName.split(' ').first}',
             style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 6),

@@ -14,7 +14,11 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     if (!_formKey.currentState!.validate()) return;
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Password reset is not connected yet.')),
+      const SnackBar(
+        content: Text(
+          'Password recovery is unavailable in the local demo. No email was sent.',
+        ),
+      ),
     );
   }
 
@@ -47,12 +51,13 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Enter the email address associated with your account.',
+                'Password recovery requires an email service and is unavailable in this demo.',
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyLarge?.copyWith(color: colors.onSurfaceVariant),
               ),
               const SizedBox(height: 28),
               TextFormField(
+                key: const ValueKey('forgot_password_email_field'),
                 keyboardType: TextInputType.emailAddress,
                 textInputAction: TextInputAction.done,
                 autofillHints: const [AutofillHints.email],

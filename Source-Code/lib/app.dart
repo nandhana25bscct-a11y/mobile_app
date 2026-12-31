@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import 'models/demo_profile.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/explore_screen.dart';
 import 'screens/forgot_password_screen.dart';
@@ -59,10 +60,17 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
         '/register': (_) => const RegistrationScreen(),
         '/forgot-password': (_) => const ForgotPasswordScreen(),
         '/progress': (_) => const ProgressScreen(),
-        '/home': (_) => _SkillFlowHomeScreen(
-              favorites: _favorites,
-              centreReviews: _centreReviews,
-            ),
+        '/home': (context) {
+          final arguments = ModalRoute.of(context)?.settings.arguments;
+          final profile = arguments is DemoProfile
+              ? arguments
+              : DemoProfile.defaultProfile;
+          return _SkillFlowHomeScreen(
+            favorites: _favorites,
+            centreReviews: _centreReviews,
+            profile: profile,
+          );
+        },
       },
     );
   }
@@ -72,10 +80,12 @@ class _SkillFlowHomeScreen extends StatefulWidget {
   const _SkillFlowHomeScreen({
     required this.favorites,
     required this.centreReviews,
+    required this.profile,
   });
 
   final FavoriteCoursesStore favorites;
   final TrainingCentreReviewsStore centreReviews;
+  final DemoProfile profile;
 
   @override
   State<_SkillFlowHomeScreen> createState() => _SkillFlowHomeScreenState();
@@ -90,6 +100,7 @@ class _SkillFlowHomeScreenState extends State<_SkillFlowHomeScreen> {
       DashboardScreen(
         onExplore: () => setState(() => _selectedIndex = 1),
         favorites: widget.favorites,
+        displayName: widget.profile.name,
       ),
       ExploreScreen(
         favorites: widget.favorites,
@@ -99,7 +110,7 @@ class _SkillFlowHomeScreenState extends State<_SkillFlowHomeScreen> {
         onExplore: () => setState(() => _selectedIndex = 1),
         favorites: widget.favorites,
       ),
-      const ProfileScreen(),
+      ProfileScreen(profile: widget.profile),
     ];
 
     return Scaffold(

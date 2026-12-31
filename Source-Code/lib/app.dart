@@ -4,6 +4,7 @@ import 'screens/dashboard_screen.dart';
 import 'screens/explore_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/profile_screen.dart';
+import 'screens/registration_screen.dart';
 import 'screens/saved_screen.dart';
 import 'screens/splash_screen.dart';
 import 'screens/welcome_screen.dart';
@@ -21,6 +22,7 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
   bool _showSplash = true;
   bool _showWelcome = true;
   bool _showLogin = false;
+  bool _showRegistration = false;
 
   @override
   void initState() {
@@ -33,8 +35,16 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
 
   Widget _buildHome(List<Widget> destinations) {
     if (_showSplash) return const SplashScreen();
+    if (_showRegistration) {
+      return RegistrationScreen(
+        onBack: () => setState(() => _showRegistration = false),
+      );
+    }
     if (_showLogin) {
-      return LoginScreen(onBack: () => setState(() => _showLogin = false));
+      return LoginScreen(
+        onBack: () => setState(() => _showLogin = false),
+        onRegister: () => setState(() => _showRegistration = true),
+      );
     }
     if (_showWelcome) {
       return WelcomeScreen(

@@ -31,6 +31,27 @@ void main() {
     expect(find.text('Enter your password'), findsOneWidget);
   });
 
+  testWidgets('Registration opens from Login and validates all fields', (tester) async {
+    await tester.pumpWidget(const SkillFlowApp());
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Login'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Create an account'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Create account'), findsOneWidget);
+    await tester.ensureVisible(find.text('Create Account'));
+    await tester.tap(find.text('Create Account'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Enter your name'), findsOneWidget);
+    expect(find.text('Enter your email'), findsOneWidget);
+    expect(find.text('Enter your phone number'), findsOneWidget);
+    expect(find.text('Enter a password'), findsOneWidget);
+  });
+
   testWidgets('Get Started opens the dashboard and navigation', (tester) async {
     await tester.pumpWidget(const SkillFlowApp());
     await tester.pump(const Duration(seconds: 2));

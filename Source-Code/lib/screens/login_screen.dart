@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key, required this.onBack});
+  const LoginScreen({
+    super.key,
+    required this.onBack,
+    required this.onRegister,
+  });
 
   final VoidCallback onBack;
+  final VoidCallback onRegister;
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -91,6 +96,11 @@ class _LoginScreenState extends State<LoginScreen> {
                 onPressed: _submit,
                 style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
                 child: const Text('Continue'),
+              ),
+              const SizedBox(height: 8),
+              TextButton(
+                onPressed: widget.onRegister,
+                child: const Text('Create an account'),
               ),
             ],
           ),

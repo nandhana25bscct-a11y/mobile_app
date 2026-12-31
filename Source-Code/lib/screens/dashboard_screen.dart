@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../widgets/skillflow_logo.dart';
+
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key, required this.onExplore});
 
@@ -15,7 +17,7 @@ class DashboardScreen extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.auto_awesome, color: colors.primary),
+              const SkillFlowLogo(size: 36),
               const SizedBox(width: 8),
               Text('SkillFlow', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
               const Spacer(),

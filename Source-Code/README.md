@@ -11,9 +11,12 @@ lib/
 │   ├── dashboard_screen.dart
 │   ├── explore_screen.dart
 │   ├── progress_screen.dart
-│   └── profile_screen.dart
-└── theme/
-    └── app_theme.dart
+│   ├── profile_screen.dart
+│   └── splash_screen.dart
+├── theme/
+│   └── app_theme.dart
+└── widgets/
+    └── skillflow_logo.dart
 ```
 
 ## Run the app

@@ -136,7 +136,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Find your next skill'), findsOneWidget);
-    expect(find.text('Technology'), findsOneWidget);
+    expect(find.text('Available skill courses'), findsOneWidget);
+    expect(find.text('Flutter for Beginners'), findsOneWidget);
   });
 
   testWidgets('Explore shows six skill categories in a grid', (tester) async {
@@ -148,6 +149,16 @@ void main() {
     await tester.tap(find.text('Explore'));
     await tester.pumpAndSettle();
 
+    await tester.scrollUntilVisible(
+      find.text('Browse by skill'),
+      300,
+      scrollable: find.descendant(
+        of: find.byKey(const ValueKey('explore_screen_list')),
+        matching: find.byType(Scrollable),
+      ).first,
+    );
+    await tester.pumpAndSettle();
+
     expect(find.byType(GridView), findsOneWidget);
     expect(find.text('Design'), findsOneWidget);
     expect(find.text('Technology'), findsOneWidget);
@@ -155,6 +166,38 @@ void main() {
     expect(find.text('Wellbeing'), findsOneWidget);
     expect(find.text('Business'), findsOneWidget);
     expect(find.text('Finance'), findsOneWidget);
+  });
+
+  testWidgets('Explore displays available skill courses', (tester) async {
+    await tester.pumpWidget(const SkillFlowApp());
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Explore'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Available skill courses'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Flutter for Beginners'),
+      300,
+      scrollable: find.descendant(
+        of: find.byKey(const ValueKey('explore_screen_list')),
+        matching: find.byType(Scrollable),
+      ).first,
+    );
+    expect(find.text('Flutter for Beginners'), findsOneWidget);
+    expect(find.text('Technology - 12 lessons - Beginner'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Confident Communication'),
+      300,
+      scrollable: find.descendant(
+        of: find.byKey(const ValueKey('explore_screen_list')),
+        matching: find.byType(Scrollable),
+      ).first,
+    );
+    expect(find.text('Confident Communication'), findsOneWidget);
   });
 
   testWidgets('Explore shows training centre name, location, fee, and rating', (tester) async {

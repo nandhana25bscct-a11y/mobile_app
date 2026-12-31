@@ -15,6 +15,14 @@ class ExploreScreen extends StatelessWidget {
       ('Business', 'Leadership and planning', Icons.business_center_outlined),
       ('Finance', 'Money essentials', Icons.account_balance_wallet_outlined),
     ];
+    const courses = <(String, String, int, String, IconData)>[
+      ('Foundations of UI Design', 'Design', 8, 'Beginner', Icons.draw_outlined),
+      ('Flutter for Beginners', 'Technology', 12, 'Beginner', Icons.code_rounded),
+      ('Confident Communication', 'Communication', 6, 'All levels', Icons.forum_outlined),
+      ('Mindful Wellbeing', 'Wellbeing', 5, 'Beginner', Icons.spa_outlined),
+      ('Business Essentials', 'Business', 10, 'Intermediate', Icons.business_center_outlined),
+      ('Personal Finance Basics', 'Finance', 7, 'Beginner', Icons.account_balance_wallet_outlined),
+    ];
     const trainingCentres = <(String, String, String, String)>[
       ('Northstar Training Centre', 'Austin, TX', '\$240 / course', '4.8'),
       ('BrightPath Learning Hub', 'Seattle, WA', '\$180 / course', '4.7'),
@@ -30,6 +38,34 @@ class ExploreScreen extends StatelessWidget {
           const SizedBox(height: 6),
           Text('Choose a path and learn at your own pace.', style: theme.textTheme.bodyLarge?.copyWith(color: colors.onSurfaceVariant)),
           const SizedBox(height: 20),
+          Text(
+            'Available skill courses',
+            style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 8),
+          for (final (title, category, lessonCount, level, icon) in courses)
+            Card(
+              margin: const EdgeInsets.only(bottom: 10),
+              child: ListTile(
+                contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                leading: CircleAvatar(
+                  backgroundColor: colors.primaryContainer,
+                  foregroundColor: colors.onPrimaryContainer,
+                  child: Icon(icon),
+                ),
+                title: Text(
+                  title,
+                  style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                ),
+                subtitle: Text('$category - $lessonCount lessons - $level'),
+              ),
+            ),
+          const SizedBox(height: 20),
+          Text(
+            'Browse by skill',
+            style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 12),
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),

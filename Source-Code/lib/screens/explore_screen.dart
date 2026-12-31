@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../models/course.dart';
 import '../models/training_centre.dart';
+import '../services/favorite_courses_store.dart';
+import '../widgets/favorite_course_button.dart';
 import '../widgets/training_centre_card.dart';
 import 'course_comparison_screen.dart';
 import 'course_details_screen.dart';
@@ -9,7 +11,9 @@ import 'training_centre_details_screen.dart';
 import 'training_centres_screen.dart';
 
 class ExploreScreen extends StatefulWidget {
-  const ExploreScreen({super.key});
+  const ExploreScreen({super.key, required this.favorites});
+
+  final FavoriteCoursesStore favorites;
 
   @override
   State<ExploreScreen> createState() => _ExploreScreenState();
@@ -97,13 +101,20 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             : Icons.add_circle_outline,
                       ),
                     ),
+                    FavoriteCourseButton(
+                      course: course,
+                      favorites: widget.favorites,
+                    ),
                     const Icon(Icons.arrow_forward_ios, size: 16),
                   ],
                 ),
                 onTap: () {
                   Navigator.of(context).push(
                     MaterialPageRoute<void>(
-                      builder: (_) => CourseDetailsScreen(course: course),
+                      builder: (_) => CourseDetailsScreen(
+                        course: course,
+                        favorites: widget.favorites,
+                      ),
                     ),
                   );
                 },

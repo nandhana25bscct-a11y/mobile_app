@@ -1,11 +1,18 @@
 import 'package:flutter/material.dart';
 
 import '../models/course.dart';
+import '../services/favorite_courses_store.dart';
+import '../widgets/favorite_course_button.dart';
 
 class CourseDetailsScreen extends StatefulWidget {
-  const CourseDetailsScreen({super.key, required this.course});
+  const CourseDetailsScreen({
+    super.key,
+    required this.course,
+    required this.favorites,
+  });
 
   final Course course;
+  final FavoriteCoursesStore favorites;
 
   @override
   State<CourseDetailsScreen> createState() => _CourseDetailsScreenState();
@@ -28,7 +35,16 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
     final course = widget.course;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Course details')),
+      appBar: AppBar(
+        title: const Text('Course details'),
+        actions: [
+          FavoriteCourseButton(
+            course: course,
+            favorites: widget.favorites,
+          ),
+          const SizedBox(width: 8),
+        ],
+      ),
       body: SafeArea(
         child: ListView(
           key: const ValueKey('course_details_list'),

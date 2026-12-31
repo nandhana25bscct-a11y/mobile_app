@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'screens/dashboard_screen.dart';
@@ -9,6 +11,7 @@ import 'screens/registration_screen.dart';
 import 'screens/saved_screen.dart';
 import 'screens/splash_screen.dart';
 import 'screens/welcome_screen.dart';
+import 'services/favorite_courses_store.dart';
 import 'theme/app_theme.dart';
 
 class SkillFlowApp extends StatefulWidget {
@@ -19,6 +22,7 @@ class SkillFlowApp extends StatefulWidget {
 }
 
 class _SkillFlowAppState extends State<SkillFlowApp> {
+  late final FavoriteCoursesStore _favorites;
   int _selectedIndex = 0;
   bool _showSplash = true;
   bool _showWelcome = true;
@@ -29,10 +33,18 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
   @override
   void initState() {
     super.initState();
+    _favorites = FavoriteCoursesStore();
+    unawaited(_favorites.load());
     Future<void>.delayed(const Duration(milliseconds: 1800), () {
       if (!mounted) return;
       setState(() => _showSplash = false);
     });
+  }
+
+  @override
+  void dispose() {
+    _favorites.dispose();
+    super.dispose();
   }
 
   Widget _buildHome(List<Widget> destinations) {
@@ -79,9 +91,15 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
   @override
   Widget build(BuildContext context) {
     final destinations = <Widget>[
-      DashboardScreen(onExplore: () => setState(() => _selectedIndex = 1)),
-      const ExploreScreen(),
-      SavedScreen(onExplore: () => setState(() => _selectedIndex = 1)),
+      DashboardScreen(
+        onExplore: () => setState(() => _selectedIndex = 1),
+        favorites: _favorites,
+      ),
+      ExploreScreen(favorites: _favorites),
+      SavedScreen(
+        onExplore: () => setState(() => _selectedIndex = 1),
+        favorites: _favorites,
+      ),
       ProfileScreen(
         onLogout: () => setState(() {
           _selectedIndex = 0;

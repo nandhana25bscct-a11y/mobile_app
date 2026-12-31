@@ -1,8 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:skillflow/app.dart';
 
 void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
   testWidgets('Splash leads to the welcome screen', (tester) async {
     await tester.pumpWidget(const SkillFlowApp());
 
@@ -99,6 +104,50 @@ void main() {
     await tester.tap(find.text('Explore skills'));
     await tester.pumpAndSettle();
     expect(find.text('Find your next skill'), findsOneWidget);
+  });
+
+  testWidgets('Courses can be saved, removed, and restored from local storage', (tester) async {
+    const courseTitle = 'Foundations of UI Design';
+    const addTooltip = 'Save $courseTitle to favorites';
+    const removeTooltip = 'Remove $courseTitle from favorites';
+
+    await tester.pumpWidget(const SkillFlowApp());
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Explore'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip(addTooltip));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip(removeTooltip), findsOneWidget);
+
+    await tester.tap(find.text('Saved'));
+    await tester.pumpAndSettle();
+    expect(find.text(courseTitle), findsOneWidget);
+    await tester.tap(find.byTooltip(removeTooltip));
+    await tester.pumpAndSettle();
+    expect(find.text('No saved skills yet'), findsOneWidget);
+
+    await tester.tap(find.text('Explore'));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip(addTooltip), findsOneWidget);
+    await tester.tap(find.byTooltip(addTooltip));
+    await tester.pumpAndSettle();
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(const SkillFlowApp());
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Saved'));
+    await tester.pumpAndSettle();
+
+    expect(find.text(courseTitle), findsOneWidget);
+    expect(find.byTooltip(removeTooltip), findsOneWidget);
   });
 
   testWidgets('Profile shows contact details and confirms logout', (tester) async {

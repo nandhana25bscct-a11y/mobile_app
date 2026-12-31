@@ -1,12 +1,19 @@
 import 'package:flutter/material.dart';
 
 import '../models/course.dart';
+import '../services/favorite_courses_store.dart';
+import '../widgets/favorite_course_button.dart';
 import '../widgets/skillflow_logo.dart';
 
 class DashboardScreen extends StatefulWidget {
-  const DashboardScreen({super.key, required this.onExplore});
+  const DashboardScreen({
+    super.key,
+    required this.onExplore,
+    required this.favorites,
+  });
 
   final VoidCallback onExplore;
+  final FavoriteCoursesStore favorites;
 
   @override
   State<DashboardScreen> createState() => _DashboardScreenState();
@@ -133,6 +140,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
                   ),
                   subtitle: Text('${course.category} - ${course.lessonCount} lessons'),
+                  trailing: FavoriteCourseButton(
+                    course: course,
+                    favorites: widget.favorites,
+                  ),
                 ),
               ),
         ],

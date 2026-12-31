@@ -48,9 +48,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final colors = theme.colorScheme;
     final query = _searchQuery.trim().toLowerCase();
     final courses = _featuredCourses.where((course) {
-      return query.isEmpty ||
-          course.title.toLowerCase().contains(query) ||
-          course.category.toLowerCase().contains(query);
+      return query.isEmpty || course.title.toLowerCase().contains(query);
     });
 
     return SafeArea(
@@ -90,7 +88,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             onChanged: (value) => setState(() => _searchQuery = value),
             textInputAction: TextInputAction.search,
             decoration: InputDecoration(
-              hintText: 'Search courses or topics',
+              hintText: 'Search course names',
               prefixIcon: const Icon(Icons.search_rounded),
               suffixIcon: _searchQuery.isEmpty
                   ? null

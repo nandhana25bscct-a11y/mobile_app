@@ -139,7 +139,7 @@ void main() {
     expect(find.text('Technology'), findsOneWidget);
   });
 
-  testWidgets('Home search filters featured courses and can be cleared', (tester) async {
+  testWidgets('Home search matches sample course names and can be cleared', (tester) async {
     await tester.pumpWidget(const SkillFlowApp());
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
@@ -152,6 +152,11 @@ void main() {
 
     expect(find.text('Flutter for Beginners'), findsOneWidget);
     expect(find.text('Foundations of UI Design'), findsNothing);
+
+    await tester.enterText(searchField, 'Development');
+    await tester.pumpAndSettle();
+    expect(find.text('Flutter for Beginners'), findsNothing);
+    expect(find.text('No featured courses match your search.'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Clear search'));
     await tester.pumpAndSettle();

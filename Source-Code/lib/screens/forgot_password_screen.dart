@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
-  const ForgotPasswordScreen({super.key, required this.onBack});
-
-  final VoidCallback onBack;
+  const ForgotPasswordScreen({super.key});
 
   @override
   State<ForgotPasswordScreen> createState() => _ForgotPasswordScreenState();
@@ -28,7 +26,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          onPressed: widget.onBack,
+          onPressed: () => Navigator.of(context).pop(),
           tooltip: 'Back',
           icon: const Icon(Icons.arrow_back_rounded),
         ),

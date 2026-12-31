@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key, required this.onLogout});
-
-  final VoidCallback onLogout;
+  const ProfileScreen({super.key});
 
   Future<void> _confirmLogout(BuildContext context) async {
     final shouldLogout = await showDialog<bool>(
@@ -24,7 +22,12 @@ class ProfileScreen extends StatelessWidget {
       ),
     );
 
-    if (shouldLogout == true) onLogout();
+    if (shouldLogout == true && context.mounted) {
+      Navigator.of(context).pushNamedAndRemoveUntil(
+        '/welcome',
+        (route) => false,
+      );
+    }
   }
 
   @override
@@ -64,6 +67,16 @@ class ProfileScreen extends StatelessWidget {
                   subtitle: Text('+1 (555) 010-2048'),
                 ),
               ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          Card(
+            child: ListTile(
+              leading: Icon(Icons.insights_outlined, color: colors.primary),
+              title: const Text('Learning progress'),
+              subtitle: const Text('View your weekly goal and learning streak.'),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => Navigator.of(context).pushNamed('/progress'),
             ),
           ),
           const SizedBox(height: 20),

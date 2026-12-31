@@ -3,14 +3,7 @@ import 'package:flutter/material.dart';
 import '../widgets/skillflow_logo.dart';
 
 class WelcomeScreen extends StatelessWidget {
-  const WelcomeScreen({
-    super.key,
-    required this.onGetStarted,
-    required this.onLogin,
-  });
-
-  final VoidCallback onGetStarted;
-  final VoidCallback onLogin;
+  const WelcomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +37,8 @@ class WelcomeScreen extends StatelessWidget {
                   SizedBox(
                     width: double.infinity,
                     child: FilledButton.icon(
-                      onPressed: onGetStarted,
+                      onPressed: () => Navigator.of(context)
+                          .pushReplacementNamed('/home'),
                       icon: const Icon(Icons.arrow_forward_rounded),
                       label: const Text('Get Started'),
                       style: FilledButton.styleFrom(
@@ -57,7 +51,7 @@ class WelcomeScreen extends StatelessWidget {
                   SizedBox(
                     width: double.infinity,
                     child: OutlinedButton.icon(
-                      onPressed: onLogin,
+                      onPressed: () => Navigator.of(context).pushNamed('/login'),
                       icon: const Icon(Icons.login_rounded),
                       label: const Text('Login'),
                       style: OutlinedButton.styleFrom(

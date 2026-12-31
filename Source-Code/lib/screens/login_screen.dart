@@ -1,16 +1,7 @@
 import 'package:flutter/material.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({
-    super.key,
-    required this.onBack,
-    required this.onRegister,
-    required this.onForgotPassword,
-  });
-
-  final VoidCallback onBack;
-  final VoidCallback onRegister;
-  final VoidCallback onForgotPassword;
+  const LoginScreen({super.key});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -35,7 +26,7 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          onPressed: widget.onBack,
+          onPressed: () => Navigator.of(context).pop(),
           tooltip: 'Back',
           icon: const Icon(Icons.arrow_back_rounded),
         ),
@@ -97,7 +88,7 @@ class _LoginScreenState extends State<LoginScreen> {
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
-                  onPressed: widget.onForgotPassword,
+                  onPressed: () => Navigator.of(context).pushNamed('/forgot-password'),
                   child: const Text('Forgot password?'),
                 ),
               ),
@@ -109,7 +100,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 8),
               TextButton(
-                onPressed: widget.onRegister,
+                onPressed: () => Navigator.of(context).pushNamed('/register'),
                 child: const Text('Create an account'),
               ),
             ],

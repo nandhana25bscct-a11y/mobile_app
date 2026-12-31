@@ -181,13 +181,23 @@ void main() {
     expect(find.text('alex.morgan@example.com'), findsOneWidget);
     expect(find.text('+1 (555) 010-2048'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(OutlinedButton, 'Log out'));
+    await tester.ensureVisible(find.text('Learning progress'));
+    await tester.tap(find.text('Learning progress'));
+    await tester.pumpAndSettle();
+    expect(find.text('Your progress'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    final logoutButton = find.widgetWithText(OutlinedButton, 'Log out');
+    await tester.ensureVisible(logoutButton);
+    await tester.tap(logoutButton);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
     expect(find.text('Your profile'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(OutlinedButton, 'Log out'));
+    await tester.ensureVisible(logoutButton);
+    await tester.tap(logoutButton);
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilledButton, 'Log out'));
     await tester.pumpAndSettle();

@@ -7,6 +7,7 @@ import 'screens/explore_screen.dart';
 import 'screens/forgot_password_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/profile_screen.dart';
+import 'screens/progress_screen.dart';
 import 'screens/registration_screen.dart';
 import 'screens/saved_screen.dart';
 import 'screens/splash_screen.dart';
@@ -25,12 +26,6 @@ class SkillFlowApp extends StatefulWidget {
 class _SkillFlowAppState extends State<SkillFlowApp> {
   late final FavoriteCoursesStore _favorites;
   late final TrainingCentreReviewsStore _centreReviews;
-  int _selectedIndex = 0;
-  bool _showSplash = true;
-  bool _showWelcome = true;
-  bool _showLogin = false;
-  bool _showRegistration = false;
-  bool _showForgotPassword = false;
 
   @override
   void initState() {
@@ -39,10 +34,6 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
     _centreReviews = TrainingCentreReviewsStore();
     unawaited(_favorites.load());
     unawaited(_centreReviews.load());
-    Future<void>.delayed(const Duration(milliseconds: 1800), () {
-      if (!mounted) return;
-      setState(() => _showSplash = false);
-    });
   }
 
   @override
@@ -52,31 +43,64 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
     super.dispose();
   }
 
-  Widget _buildHome(List<Widget> destinations) {
-    if (_showSplash) return const SplashScreen();
-    if (_showForgotPassword) {
-      return ForgotPasswordScreen(
-        onBack: () => setState(() => _showForgotPassword = false),
-      );
-    }
-    if (_showRegistration) {
-      return RegistrationScreen(
-        onBack: () => setState(() => _showRegistration = false),
-      );
-    }
-    if (_showLogin) {
-      return LoginScreen(
-        onBack: () => setState(() => _showLogin = false),
-        onRegister: () => setState(() => _showRegistration = true),
-        onForgotPassword: () => setState(() => _showForgotPassword = true),
-      );
-    }
-    if (_showWelcome) {
-      return WelcomeScreen(
-        onGetStarted: () => setState(() => _showWelcome = false),
-        onLogin: () => setState(() => _showLogin = true),
-      );
-    }
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'SkillFlow',
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: ThemeMode.system,
+      initialRoute: '/splash',
+      routes: {
+        '/splash': (_) => const SplashScreen(),
+        '/welcome': (_) => const WelcomeScreen(),
+        '/login': (_) => const LoginScreen(),
+        '/register': (_) => const RegistrationScreen(),
+        '/forgot-password': (_) => const ForgotPasswordScreen(),
+        '/progress': (_) => const ProgressScreen(),
+        '/home': (_) => _SkillFlowHomeScreen(
+              favorites: _favorites,
+              centreReviews: _centreReviews,
+            ),
+      },
+    );
+  }
+}
+
+class _SkillFlowHomeScreen extends StatefulWidget {
+  const _SkillFlowHomeScreen({
+    required this.favorites,
+    required this.centreReviews,
+  });
+
+  final FavoriteCoursesStore favorites;
+  final TrainingCentreReviewsStore centreReviews;
+
+  @override
+  State<_SkillFlowHomeScreen> createState() => _SkillFlowHomeScreenState();
+}
+
+class _SkillFlowHomeScreenState extends State<_SkillFlowHomeScreen> {
+  int _selectedIndex = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final destinations = <Widget>[
+      DashboardScreen(
+        onExplore: () => setState(() => _selectedIndex = 1),
+        favorites: widget.favorites,
+      ),
+      ExploreScreen(
+        favorites: widget.favorites,
+        centreReviews: widget.centreReviews,
+      ),
+      SavedScreen(
+        onExplore: () => setState(() => _selectedIndex = 1),
+        favorites: widget.favorites,
+      ),
+      const ProfileScreen(),
+    ];
 
     return Scaffold(
       body: IndexedStack(index: _selectedIndex, children: destinations),
@@ -84,48 +108,28 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
         selectedIndex: _selectedIndex,
         onDestinationSelected: (index) => setState(() => _selectedIndex = index),
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-          NavigationDestination(icon: Icon(Icons.explore_outlined), selectedIcon: Icon(Icons.explore), label: 'Explore'),
-          NavigationDestination(icon: Icon(Icons.bookmark_border_rounded), selectedIcon: Icon(Icons.bookmark_rounded), label: 'Saved'),
-          NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'Profile'),
+          NavigationDestination(
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home),
+            label: 'Home',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.explore_outlined),
+            selectedIcon: Icon(Icons.explore),
+            label: 'Explore',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.bookmark_border_rounded),
+            selectedIcon: Icon(Icons.bookmark_rounded),
+            label: 'Saved',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person),
+            label: 'Profile',
+          ),
         ],
       ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final destinations = <Widget>[
-      DashboardScreen(
-        onExplore: () => setState(() => _selectedIndex = 1),
-        favorites: _favorites,
-      ),
-      ExploreScreen(
-        favorites: _favorites,
-        centreReviews: _centreReviews,
-      ),
-      SavedScreen(
-        onExplore: () => setState(() => _selectedIndex = 1),
-        favorites: _favorites,
-      ),
-      ProfileScreen(
-        onLogout: () => setState(() {
-          _selectedIndex = 0;
-          _showWelcome = true;
-          _showLogin = false;
-          _showRegistration = false;
-          _showForgotPassword = false;
-        }),
-      ),
-    ];
-
-    return MaterialApp(
-      title: 'SkillFlow',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
-      home: _buildHome(destinations),
     );
   }
 }

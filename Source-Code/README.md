@@ -6,6 +6,7 @@ an Explore catalogue with course details, enrollment, course comparison, and
 locally saved favorite courses, skill categories, and filterable nearby and
 online training centres with contact details, call/email and Google Maps
 actions, and locally stored student reviews, plus progress and profile screens.
+Named Navigator routes connect onboarding, account flows, and learning progress.
 App code is organized under `lib/`:
 
 ```text

@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:skillflow/app.dart';
 
 void main() {
-  testWidgets('Splash displays SkillFlow branding before opening the app', (tester) async {
+  testWidgets('Splash leads to the welcome screen', (tester) async {
     await tester.pumpWidget(const SkillFlowApp());
 
     expect(find.text('SkillFlow'), findsOneWidget);
@@ -12,16 +12,35 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
 
-    expect(find.text('Good morning, Alex'), findsOneWidget);
+    expect(find.text('Welcome to SkillFlow'), findsOneWidget);
+    expect(find.text('Get Started'), findsOneWidget);
+    expect(find.text('Login'), findsOneWidget);
   });
 
-  testWidgets('App shell renders SkillFlow dashboard and navigation', (tester) async {
+  testWidgets('Login opens a form with required field validation', (tester) async {
     await tester.pumpWidget(const SkillFlowApp());
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
 
-    expect(find.text('SkillFlow'), findsOneWidget);
+    await tester.tap(find.text('Login'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Enter your email'), findsOneWidget);
+    expect(find.text('Enter your password'), findsOneWidget);
+  });
+
+  testWidgets('Get Started opens the dashboard and navigation', (tester) async {
+    await tester.pumpWidget(const SkillFlowApp());
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+
     expect(find.text('Good morning, Alex'), findsOneWidget);
+    expect(find.text('SkillFlow'), findsOneWidget);
     expect(find.text('Learn'), findsOneWidget);
     expect(find.text('Explore'), findsOneWidget);
     expect(find.text('Progress'), findsOneWidget);

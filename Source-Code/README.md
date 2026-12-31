@@ -1,7 +1,8 @@
 # SkillFlow
 
-SkillFlow is a Flutter learning app starter with a Material 3 dashboard, skill
-discovery, progress, and profile screens. App code is organized under `lib/`:
+SkillFlow is a Flutter learning app starter with a welcome and sign-in flow, a
+Material 3 dashboard, skill discovery, progress, and profile screens. App code
+is organized under `lib/`:
 
 ```text
 lib/
@@ -10,9 +11,11 @@ lib/
 ├── screens/
 │   ├── dashboard_screen.dart
 │   ├── explore_screen.dart
+│   ├── login_screen.dart
 │   ├── progress_screen.dart
 │   ├── profile_screen.dart
-│   └── splash_screen.dart
+│   ├── splash_screen.dart
+│   └── welcome_screen.dart
 ├── theme/
 │   └── app_theme.dart
 └── widgets/

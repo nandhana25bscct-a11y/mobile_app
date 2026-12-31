@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'screens/dashboard_screen.dart';
 import 'screens/explore_screen.dart';
+import 'screens/forgot_password_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/registration_screen.dart';
@@ -23,6 +24,7 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
   bool _showWelcome = true;
   bool _showLogin = false;
   bool _showRegistration = false;
+  bool _showForgotPassword = false;
 
   @override
   void initState() {
@@ -35,6 +37,11 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
 
   Widget _buildHome(List<Widget> destinations) {
     if (_showSplash) return const SplashScreen();
+    if (_showForgotPassword) {
+      return ForgotPasswordScreen(
+        onBack: () => setState(() => _showForgotPassword = false),
+      );
+    }
     if (_showRegistration) {
       return RegistrationScreen(
         onBack: () => setState(() => _showRegistration = false),
@@ -44,6 +51,7 @@ class _SkillFlowAppState extends State<SkillFlowApp> {
       return LoginScreen(
         onBack: () => setState(() => _showLogin = false),
         onRegister: () => setState(() => _showRegistration = true),
+        onForgotPassword: () => setState(() => _showForgotPassword = true),
       );
     }
     if (_showWelcome) {

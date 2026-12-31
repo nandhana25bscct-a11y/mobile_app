@@ -11,6 +11,7 @@ lib/
 ├── screens/
 │   ├── dashboard_screen.dart
 │   ├── explore_screen.dart
+│   ├── forgot_password_screen.dart
 │   ├── login_screen.dart
 │   ├── progress_screen.dart
 │   ├── profile_screen.dart

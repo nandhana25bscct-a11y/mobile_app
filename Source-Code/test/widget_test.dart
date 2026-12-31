@@ -398,6 +398,41 @@ void main() {
     }
   });
 
+  testWidgets('Training centre details show address and contact actions', (tester) async {
+    const centreName = 'Northstar Training Centre';
+    await tester.pumpWidget(const SkillFlowApp());
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Explore'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('View all centres'),
+      300,
+      scrollable: find.descendant(
+        of: find.byKey(const ValueKey('explore_screen_list')),
+        matching: find.byType(Scrollable),
+      ).first,
+    );
+    await tester.tap(find.text('View all centres'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text(centreName));
+    await tester.tap(find.text(centreName));
+    await tester.pumpAndSettle();
+
+    expect(find.text('1200 Learning Way, Austin, TX 78701'), findsOneWidget);
+    expect(find.text('+1 (512) 555-0142'), findsOneWidget);
+    expect(find.text('hello@northstar.example'), findsOneWidget);
+
+    final callButton = find.byKey(const ValueKey('call_training_centre'));
+    await tester.ensureVisible(callButton);
+    expect(tester.widget<FilledButton>(callButton).onPressed, isNotNull);
+    final emailButton = find.byKey(const ValueKey('email_training_centre'));
+    await tester.ensureVisible(emailButton);
+    expect(tester.widget<OutlinedButton>(emailButton).onPressed, isNotNull);
+  });
+
   testWidgets('Training centre reviews submit, update ratings, and persist locally', (tester) async {
     const centreName = 'Northstar Training Centre';
 

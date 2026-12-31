@@ -2,15 +2,57 @@ import 'package:flutter/material.dart';
 
 import '../widgets/skillflow_logo.dart';
 
-class DashboardScreen extends StatelessWidget {
+class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key, required this.onExplore});
 
   final VoidCallback onExplore;
 
   @override
+  State<DashboardScreen> createState() => _DashboardScreenState();
+}
+
+class _DashboardScreenState extends State<DashboardScreen> {
+  static const _featuredCourses = [
+    _FeaturedCourse(
+      title: 'Foundations of UI Design',
+      category: 'Design',
+      lessonCount: 8,
+      icon: Icons.draw_outlined,
+    ),
+    _FeaturedCourse(
+      title: 'Flutter for Beginners',
+      category: 'Development',
+      lessonCount: 12,
+      icon: Icons.code_rounded,
+    ),
+    _FeaturedCourse(
+      title: 'Product Thinking',
+      category: 'Product',
+      lessonCount: 6,
+      icon: Icons.lightbulb_outline_rounded,
+    ),
+  ];
+
+  final _searchController = TextEditingController();
+  String _searchQuery = '';
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final query = _searchQuery.trim().toLowerCase();
+    final courses = _featuredCourses.where((course) {
+      return query.isEmpty ||
+          course.title.toLowerCase().contains(query) ||
+          course.category.toLowerCase().contains(query);
+    });
+
     return SafeArea(
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
@@ -19,7 +61,10 @@ class DashboardScreen extends StatelessWidget {
             children: [
               const SkillFlowLogo(size: 36),
               const SizedBox(width: 8),
-              Text('SkillFlow', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+              Text(
+                'SkillFlow',
+                style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+              ),
               const Spacer(),
               CircleAvatar(
                 backgroundColor: colors.primaryContainer,
@@ -29,72 +74,105 @@ class DashboardScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 28),
-          Text('Good morning, Alex', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
-          const SizedBox(height: 6),
-          Text('Ready to make progress on a new skill?', style: theme.textTheme.bodyLarge?.copyWith(color: colors.onSurfaceVariant)),
-          const SizedBox(height: 24),
-          Container(
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(colors: [colors.primary, colors.tertiary]),
-              borderRadius: BorderRadius.circular(24),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text('YOUR NEXT CHAPTER', style: TextStyle(color: Colors.white70, fontWeight: FontWeight.w700)),
-                const SizedBox(height: 10),
-                const Text('Small steps.\nBig skills.', style: TextStyle(color: Colors.white, fontSize: 28, height: 1.15, fontWeight: FontWeight.w800)),
-                const SizedBox(height: 10),
-                const Text('Explore practical learning paths made for your goals.', style: TextStyle(color: Colors.white)),
-                const SizedBox(height: 20),
-                FilledButton.icon(
-                  onPressed: onExplore,
-                  style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: colors.primary),
-                  icon: const Icon(Icons.explore_outlined),
-                  label: const Text('Explore skills'),
-                ),
-              ],
-            ),
+          Text(
+            'Welcome back, Alex',
+            style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
           ),
-          const SizedBox(height: 28),
-          Text('Continue learning', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
-          const SizedBox(height: 12),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(18),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Container(
-                        width: 48,
-                        height: 48,
-                        decoration: BoxDecoration(color: colors.secondaryContainer, borderRadius: BorderRadius.circular(14)),
-                        child: Icon(Icons.draw_outlined, color: colors.onSecondaryContainer),
-                      ),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text('UI Design Basics', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
-                            Text('Lesson 3 of 8', style: theme.textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant)),
-                          ],
-                        ),
-                      ),
-                      Icon(Icons.arrow_forward_ios, size: 16, color: colors.onSurfaceVariant),
-                    ],
-                  ),
-                  const SizedBox(height: 18),
-                  const LinearProgressIndicator(value: 0.375, minHeight: 6),
-                ],
+          const SizedBox(height: 6),
+          Text(
+            'What would you like to learn today?',
+            style: theme.textTheme.bodyLarge?.copyWith(color: colors.onSurfaceVariant),
+          ),
+          const SizedBox(height: 20),
+          TextField(
+            key: const ValueKey('home_course_search'),
+            controller: _searchController,
+            onChanged: (value) => setState(() => _searchQuery = value),
+            textInputAction: TextInputAction.search,
+            decoration: InputDecoration(
+              hintText: 'Search courses or topics',
+              prefixIcon: const Icon(Icons.search_rounded),
+              suffixIcon: _searchQuery.isEmpty
+                  ? null
+                  : IconButton(
+                      onPressed: () {
+                        _searchController.clear();
+                        setState(() => _searchQuery = '');
+                      },
+                      tooltip: 'Clear search',
+                      icon: const Icon(Icons.close_rounded),
+                    ),
+              filled: true,
+              fillColor: colors.surfaceContainerLow,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+                borderSide: BorderSide.none,
               ),
             ),
           ),
+          const SizedBox(height: 24),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Featured courses',
+                  style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+                ),
+              ),
+              TextButton(
+                onPressed: widget.onExplore,
+                child: const Text('Explore skills'),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          if (courses.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 28),
+              child: Text(
+                'No featured courses match your search.',
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyLarge?.copyWith(color: colors.onSurfaceVariant),
+              ),
+            )
+          else
+            for (final course in courses)
+              Card(
+                margin: const EdgeInsets.only(bottom: 12),
+                child: ListTile(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  leading: Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: colors.primaryContainer,
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Icon(course.icon, color: colors.onPrimaryContainer),
+                  ),
+                  title: Text(
+                    course.title,
+                    style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                  ),
+                  subtitle: Text('${course.category} - ${course.lessonCount} lessons'),
+                ),
+              ),
         ],
       ),
     );
   }
+}
+
+class _FeaturedCourse {
+  const _FeaturedCourse({
+    required this.title,
+    required this.category,
+    required this.lessonCount,
+    required this.icon,
+  });
+
+  final String title;
+  final String category;
+  final int lessonCount;
+  final IconData icon;
 }

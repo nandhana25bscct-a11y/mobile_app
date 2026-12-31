@@ -200,6 +200,45 @@ void main() {
     expect(find.text('Confident Communication'), findsOneWidget);
   });
 
+  testWidgets('Selected courses can be compared by fee, duration, and rating', (tester) async {
+    await tester.pumpWidget(const SkillFlowApp());
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Explore'));
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.widget<FilledButton>(
+        find.byKey(const ValueKey('compare_selected_courses')),
+      ).onPressed,
+      isNull,
+    );
+    await tester.tap(find.byTooltip('Add Foundations of UI Design to comparison'));
+    await tester.tap(find.byTooltip('Add Flutter for Beginners to comparison'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<FilledButton>(
+        find.byKey(const ValueKey('compare_selected_courses')),
+      ).onPressed,
+      isNotNull,
+    );
+    await tester.tap(find.byKey(const ValueKey('compare_selected_courses')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Compare courses'), findsOneWidget);
+    expect(find.text('Foundations of UI Design'), findsOneWidget);
+    expect(find.text('Flutter for Beginners'), findsOneWidget);
+    expect(find.text(r'$120 / course'), findsOneWidget);
+    expect(find.text(r'$180 / course'), findsOneWidget);
+    expect(find.text('4 weeks'), findsOneWidget);
+    expect(find.text('6 weeks'), findsOneWidget);
+    expect(find.text('4.8 / 5'), findsOneWidget);
+    expect(find.text('4.9 / 5'), findsOneWidget);
+    expect(find.text('Mindful Wellbeing'), findsNothing);
+  });
+
   testWidgets('Course details show requirements and Enroll now updates status', (tester) async {
     await tester.pumpWidget(const SkillFlowApp());
     await tester.pump(const Duration(seconds: 2));

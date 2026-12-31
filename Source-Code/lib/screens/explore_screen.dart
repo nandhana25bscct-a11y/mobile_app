@@ -3,12 +3,39 @@ import 'package:flutter/material.dart';
 import '../models/course.dart';
 import '../models/training_centre.dart';
 import '../widgets/training_centre_card.dart';
+import 'course_comparison_screen.dart';
 import 'course_details_screen.dart';
 import 'training_centre_details_screen.dart';
 import 'training_centres_screen.dart';
 
-class ExploreScreen extends StatelessWidget {
+class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
+
+  @override
+  State<ExploreScreen> createState() => _ExploreScreenState();
+}
+
+class _ExploreScreenState extends State<ExploreScreen> {
+  final Set<Course> _selectedCourses = {};
+
+  void _toggleCourseSelection(Course course) {
+    setState(() {
+      if (!_selectedCourses.add(course)) {
+        _selectedCourses.remove(course);
+      }
+    });
+  }
+
+  void _compareSelectedCourses() {
+    final courses = sampleCourses
+        .where(_selectedCourses.contains)
+        .toList(growable: false);
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => CourseComparisonScreen(courses: courses),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,6 +63,11 @@ class ExploreScreen extends StatelessWidget {
             style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 8),
+          Text(
+            'Select at least two courses to compare their fees, duration, and ratings.',
+            style: theme.textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant),
+          ),
+          const SizedBox(height: 12),
           for (final course in sampleCourses)
             Card(
               margin: const EdgeInsets.only(bottom: 10),
@@ -51,7 +83,23 @@ class ExploreScreen extends StatelessWidget {
                   style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
                 ),
                 subtitle: Text('${course.category} - ${course.lessonCount} lessons - ${course.level}'),
-                trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      tooltip: _selectedCourses.contains(course)
+                          ? 'Remove ${course.title} from comparison'
+                          : 'Add ${course.title} to comparison',
+                      onPressed: () => _toggleCourseSelection(course),
+                      icon: Icon(
+                        _selectedCourses.contains(course)
+                            ? Icons.check_circle
+                            : Icons.add_circle_outline,
+                      ),
+                    ),
+                    const Icon(Icons.arrow_forward_ios, size: 16),
+                  ],
+                ),
                 onTap: () {
                   Navigator.of(context).push(
                     MaterialPageRoute<void>(
@@ -61,6 +109,18 @@ class ExploreScreen extends StatelessWidget {
                 },
               ),
             ),
+          const SizedBox(height: 4),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              key: const ValueKey('compare_selected_courses'),
+              onPressed: _selectedCourses.length < 2
+                  ? null
+                  : _compareSelectedCourses,
+              icon: const Icon(Icons.compare_arrows),
+              label: Text('Compare selected (${_selectedCourses.length})'),
+            ),
+          ),
           const SizedBox(height: 20),
           Text(
             'Browse by skill',

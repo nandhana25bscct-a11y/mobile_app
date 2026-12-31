@@ -9,6 +9,7 @@ class Course {
     required this.icon,
     required this.fee,
     required this.duration,
+    required this.rating,
     required this.eligibility,
     required this.description,
   });
@@ -20,6 +21,7 @@ class Course {
   final IconData icon;
   final String fee;
   final String duration;
+  final double rating;
   final String eligibility;
   final String description;
 }
@@ -33,6 +35,7 @@ const sampleCourses = <Course>[
     icon: Icons.draw_outlined,
     fee: '\$120 / course',
     duration: '4 weeks',
+    rating: 4.8,
     eligibility: 'No prior design experience required.',
     description: 'Learn the fundamentals of layout, color, and visual hierarchy.',
   ),
@@ -44,6 +47,7 @@ const sampleCourses = <Course>[
     icon: Icons.code_rounded,
     fee: '\$180 / course',
     duration: '6 weeks',
+    rating: 4.9,
     eligibility: 'Basic computer skills; no coding experience needed.',
     description: 'Build your first mobile interfaces with Flutter and Dart.',
   ),
@@ -55,6 +59,7 @@ const sampleCourses = <Course>[
     icon: Icons.forum_outlined,
     fee: '\$90 / course',
     duration: '3 weeks',
+    rating: 4.7,
     eligibility: 'Open to all learners.',
     description: 'Practice clear, confident communication in everyday settings.',
   ),
@@ -66,6 +71,7 @@ const sampleCourses = <Course>[
     icon: Icons.spa_outlined,
     fee: '\$75 / course',
     duration: '2 weeks',
+    rating: 4.8,
     eligibility: 'Open to all learners.',
     description: 'Explore simple habits for focus, balance, and wellbeing.',
   ),
@@ -77,6 +83,7 @@ const sampleCourses = <Course>[
     icon: Icons.business_center_outlined,
     fee: '\$160 / course',
     duration: '5 weeks',
+    rating: 4.6,
     eligibility: 'Basic workplace experience is recommended.',
     description: 'Build practical skills in planning, teamwork, and leadership.',
   ),
@@ -88,6 +95,7 @@ const sampleCourses = <Course>[
     icon: Icons.account_balance_wallet_outlined,
     fee: '\$110 / course',
     duration: '4 weeks',
+    rating: 4.9,
     eligibility: 'Open to all learners.',
     description: 'Get started with budgeting, saving, and everyday finances.',
   ),

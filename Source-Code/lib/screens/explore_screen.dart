@@ -8,10 +8,12 @@ class ExploreScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final skills = <(String, String, IconData)>[
-      ('Design', 'Create clear, thoughtful experiences', Icons.palette_outlined),
-      ('Technology', 'Build confidence with modern tools', Icons.code_outlined),
-      ('Communication', 'Share ideas with confidence', Icons.chat_bubble_outline),
-      ('Wellbeing', 'Build habits that help you thrive', Icons.spa_outlined),
+      ('Design', 'Visual creativity', Icons.palette_outlined),
+      ('Technology', 'Digital tools', Icons.code_rounded),
+      ('Communication', 'Express your ideas', Icons.forum_outlined),
+      ('Wellbeing', 'Healthy habits', Icons.spa_outlined),
+      ('Business', 'Leadership and planning', Icons.business_center_outlined),
+      ('Finance', 'Money essentials', Icons.account_balance_wallet_outlined),
     ];
 
     return SafeArea(
@@ -22,21 +24,45 @@ class ExploreScreen extends StatelessWidget {
           const SizedBox(height: 6),
           Text('Choose a path and learn at your own pace.', style: theme.textTheme.bodyLarge?.copyWith(color: colors.onSurfaceVariant)),
           const SizedBox(height: 20),
-          for (final (title, subtitle, icon) in skills)
-            Card(
-              margin: const EdgeInsets.only(bottom: 12),
-              child: ListTile(
-                contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
-                leading: CircleAvatar(
-                  backgroundColor: colors.primaryContainer,
-                  foregroundColor: colors.onPrimaryContainer,
-                  child: Icon(icon),
-                ),
-                title: Text(title, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
-                subtitle: Text(subtitle),
-                trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-              ),
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: skills.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              crossAxisSpacing: 12,
+              mainAxisSpacing: 12,
+              childAspectRatio: 0.95,
             ),
+            itemBuilder: (context, index) {
+              final (title, subtitle, icon) = skills[index];
+              return Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(icon, size: 34, color: colors.primary),
+                      const SizedBox(height: 12),
+                      Text(
+                        title,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        subtitle,
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
         ],
       ),
     );

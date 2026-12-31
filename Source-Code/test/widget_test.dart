@@ -139,6 +139,24 @@ void main() {
     expect(find.text('Technology'), findsOneWidget);
   });
 
+  testWidgets('Explore shows six skill categories in a grid', (tester) async {
+    await tester.pumpWidget(const SkillFlowApp());
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Explore'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(GridView), findsOneWidget);
+    expect(find.text('Design'), findsOneWidget);
+    expect(find.text('Technology'), findsOneWidget);
+    expect(find.text('Communication'), findsOneWidget);
+    expect(find.text('Wellbeing'), findsOneWidget);
+    expect(find.text('Business'), findsOneWidget);
+    expect(find.text('Finance'), findsOneWidget);
+  });
+
   testWidgets('Home search matches sample course names and can be cleared', (tester) async {
     await tester.pumpWidget(const SkillFlowApp());
     await tester.pump(const Duration(seconds: 2));

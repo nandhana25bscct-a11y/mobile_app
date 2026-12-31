@@ -2,10 +2,28 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:skillflow/app.dart';
+import 'package:skillflow/models/training_centre.dart';
+import 'package:skillflow/utils/training_centre_maps_uri.dart';
 
 void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues({});
+  });
+
+  test('Google Maps searches use each physical centre address', () {
+    final physicalCentres =
+        sampleTrainingCentres.where((centre) => !centre.isOnline);
+
+    expect(physicalCentres, hasLength(3));
+    for (final centre in physicalCentres) {
+      final uri = trainingCentreMapsUri(centre);
+
+      expect(uri.scheme, 'https');
+      expect(uri.host, 'www.google.com');
+      expect(uri.path, '/maps/search/');
+      expect(uri.queryParameters['api'], '1');
+      expect(uri.queryParameters['query'], centre.address);
+    }
   });
 
   testWidgets('Splash leads to the welcome screen', (tester) async {
@@ -377,6 +395,8 @@ void main() {
 
     expect(find.text('Nearby centres'), findsOneWidget);
     expect(find.text('Online centres'), findsOneWidget);
+    expect(find.text('View location'), findsNWidgets(3));
+    expect(find.text('Online only'), findsNWidgets(2));
 
     for (final name in [
       'Northstar Training Centre',

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../models/training_centre.dart';
 import '../models/training_centre_review.dart';
 import '../services/training_centre_reviews_store.dart';
+import '../utils/external_launcher.dart';
 import '../widgets/training_centre_review_form.dart';
 
 class TrainingCentreDetailsScreen extends StatelessWidget {
@@ -144,10 +144,11 @@ class TrainingCentreDetailsScreen extends StatelessWidget {
                                   RegExp(r'[^0-9+]'),
                                   '',
                                 );
-                                _launchContactAction(
+                                launchExternalUri(
                                   context,
-                                  Uri(scheme: 'tel', path: phone),
-                                  'call',
+                                  uri: Uri(scheme: 'tel', path: phone),
+                                  failureMessage:
+                                      'Could not open a phone app to call this centre.',
                                 );
                               },
                               icon: const Icon(Icons.call_outlined),
@@ -155,10 +156,10 @@ class TrainingCentreDetailsScreen extends StatelessWidget {
                             ),
                             OutlinedButton.icon(
                               key: const ValueKey('email_training_centre'),
-                              onPressed: () => _launchContactAction(
+                              onPressed: () => launchExternalUri(
                                 context,
-                                Uri(scheme: 'mailto', path: centre.email),
-                                'email',
+                                uri: Uri(scheme: 'mailto', path: centre.email),
+                                failureMessage: 'Could not open an email app.',
                               ),
                               icon: const Icon(Icons.email_outlined),
                               label: const Text('Email'),
@@ -206,34 +207,6 @@ class TrainingCentreDetailsScreen extends StatelessWidget {
             ),
           );
         },
-      ),
-    );
-  }
-}
-
-Future<void> _launchContactAction(
-  BuildContext context,
-  Uri uri,
-  String action,
-) async {
-  try {
-    final didLaunch = await launchUrl(
-      uri,
-      mode: LaunchMode.externalApplication,
-    );
-    if (!didLaunch) {
-      throw StateError('No application could handle the $action link.');
-    }
-  } catch (error) {
-    debugPrint('Unable to launch training centre $action action: $error');
-    if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          action == 'call'
-              ? 'Could not open a phone app to call this centre.'
-              : 'Could not open an email app.',
-        ),
       ),
     );
   }
